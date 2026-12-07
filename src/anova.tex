@@ -243,8 +243,8 @@ individual observations}.
     \toprule
     Source of Variation & Sums of squares & Degree of freedom & Mean squares & $\mathcal{F}$-statistic \\[0.6em]
     \midrule
-    Between & $\CS{B}$ & $m - 1$ & $\MS{B} = \mfrac{\CS{B}}{m-1}$ & $\displaystyle \mathcal{F} = \frac{\MS{B} }{\MS{W} }$ \\[0.6em]
-    Within & $\CS{W}$ & $N - m$ & $\MS{W} = \mfrac{\CS{W}}{N-m}$ & \\
+    Treatment & $\CS{B}$ & $m - 1$ & $\MS{B} = \mfrac{\CS{B}}{m-1}$ & $\displaystyle \mathcal{F} = \frac{\MS{B} }{\MS{W} }$ \\[0.6em]
+    Error & $\CS{W}$ & $N - m$ & $\MS{W} = \mfrac{\CS{W}}{N-m}$ & \\
     \hline
     Total & $\CS{T}$ & $N - 1$ & & \\
     \bottomrule
@@ -402,6 +402,55 @@ all the variances.
     \vspace{-0.25cm}
     \hspace{-0.25cm}
     \begin{Exercise}
+        Suppose you are using a completely randomized design to study some phenomenon. There
+        are \textit{five} treatment levels and a total of 21 subjects in the study.
+
+        \begin{enumerate}
+            \item Complete the following ANOVA table.
+% Table fits to paper width using tabularx
+
+\hspace{-1.25cm}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{p{2.5cm} | p{2.5cm} | p{2.5cm} | p{2.5cm} | p{2.5cm}}
+    \toprule
+    Source of Variation & Sums of squares & Degree of freedom & Mean squares & Value of the Test Statistic \\[0.6em]
+    \hline
+    Treatments & $112.2462$ &  &  &  \\[0.6em]
+    \cline{1-4}
+    Error &  &  & $8.9368$ & \\[0.6em]
+    \hline
+    Total &  & $20$ & \cellcolor{gray!50} & \cellcolor{gray!50} \\
+    \hline
+\end{tabularx}
+
+    \item State the null and alternative hypotheses. At the 5\% significance level, what is 
+        your conclusion for the test? State the necessary assumptions.
+
+        \end{enumerate}
+    \end{Exercise}
+    \begin{Answer}
+        \begin{enumerate}
+        \item
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{p{2.5cm} | p{2.5cm} | p{2.5cm} | p{2.5cm} | p{2.5cm}}
+    \toprule
+    Source of Variation & Sums of squares & Degree of freedom & Mean squares & Value of the Test Statistic \\[0.6em]
+    \hline
+    Treatments & $112.2462$ & \textcolor{blue}{$5-1=4$} & \textcolor{blue}{$28.06155$} & \textcolor{blue}{$F_0 = 3.14$} \\[0.6em]
+    \cline{1-4}
+    Error & \textcolor{blue}{$142.9888$} & \textcolor{blue}{$20-4=16$} & $8.9368$ & \\[0.6em]
+    \hline
+    Total & \textcolor{blue}{$255.235$} & $20$ & \cellcolor{gray!50} & \cellcolor{gray!50} \\
+    \hline
+\end{tabularx}
+
+        \item $H_0: \mu_1 = \mu_2 = \cdots = \mu_5 \quad$ vs $\quad H_1: \mu_i \neq \mu_j$ for at least a pair of $(i,j)$.
+        
+        At the 5\% significance level, $F_0 = 3.14 > F_{0.05; 4, 16} = 3.01$. We reject $H_0$.
+        \end{enumerate}
+    \end{Answer}
+
+    \begin{Exercise}
         Given 20 observations on breakdown voltage for some materials
         \begin{center}
             \begin{tabular}{cccccccccc}
@@ -409,6 +458,19 @@ all the variances.
             27.98 & 28.04 & 28.28 & 28.49 & 28.50 & 28.87 & 29.11 & 29.13 & 29.50 & 30.88\\
             \end{tabular}
         \end{center}
+    \end{Exercise}
+
+    \begin{Exercise}
+        What would happen if instead of using ANOVA 
+        to compare 10 groups of test subjects, you performed multiple 
+        $t$-tests?
+        \begin{enumerate}[label=(\Alph*)]
+            \item Nothing, there is no difference using an ANOVA and using a $t$-test.
+            \item Nothing happened, except that making multiple comparisons with a $t$-test 
+                requires more computation than doing a single ANOVA.
+            \item Making multiple comparisons with a $t$-test increases the probability of making 
+                a Type I error.
+        \end{enumerate}
     \end{Exercise}
 \end{mdframed}
 

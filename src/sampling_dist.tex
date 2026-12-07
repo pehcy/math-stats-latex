@@ -177,6 +177,80 @@ These estimators are slightly biased.
     as $\ols{Y}_2$ is the mean of the two units drawn.
 \end{solution}
 
+\section{Chi-square distribution}
+
+In this section, we take a look into the Chi-square distribution, which is one of the 
+very useful sampling distributions.
+
+\begin{definition}[Chi-square distribution]
+    A continuous random variable $X$ is said to have a chi-square distribution with 
+    $\nu$ degrees of freedom if its probability denisty function is of the form
+    \[
+        f(x; \nu) = \begin{cases}
+            \displaystyle \frac{1}{\Gamma(\nu / 2)\, 2^{\nu / 2}} x^{\frac{\nu}{2} - 1} e^{-x/2} & \text{if } 0 \leq x < \infty\\
+            0 & \text{otherwise}.
+        \end{cases}
+    \]
+\end{definition}
+
+\begin{example}
+    Let $X$ and $Y$ denote a random sample from the $\chi^2$ distribution with 
+    $\nu = 2$ degrees of freedom.
+    \begin{enumerate}
+        \item Find the joint density function of $U = X$ and $\displaystyle W = \frac{Y-X}{2}$.
+        \item Obtain the marginal density function of $W$.
+    \end{enumerate}
+\end{example}
+\begin{solution}
+    First of all, since $X$ and $Y$ are i.i.d with Chi-square distribution with degrees of freedom 2. Thus
+    \[
+        X,Y \sim \chi^2_{2} = GAMMA(\alpha = \frac{\nu = 2}{2} = 1, \beta = 2) = EXP(\lambda =2).
+    \]
+    The joint density function of $X$ and $Y$ is
+    \[
+        f_{X,Y}(x,y) = f_X(x) \cdot f_Y(y) = \frac{1}{2}e^{-x/2} \cdot \frac{1}{2}e^{-y/2}
+        = \frac{1}{4}e^{-(x+y)/2}, \quad \text{for } x, y > 0.
+    \]
+    Let $U = X$ and $\displaystyle W = \frac{Y-X}{2}$. Because $u=x$ and $\displaystyle w = \frac{y-x}{2}$
+    are one-to-one mapping from $\mathcal{A} = \{ (x,y) \> | \> x >0, y > 0 \}$ onto 
+    $\mathcal{B} = \{ (u,w) \> | \> u > 0, - \infty < w < \infty \}$. We can use the transformation 
+    of random variables method to determine the distribution of $U$ and $W$.
+
+    Find the inverse functions, $x$ and $y$, in terms of $u$ and $w$:
+    \[
+        u = x \implies x = u; 
+    \]
+    and 
+    \begin{align*}
+        w = \frac{y - x}{2} &\implies y = 2w + x\\ &\implies y = 2w + u.
+    \end{align*}
+    Now we can find Jacobian,
+    \[
+        J = \begin{vmatrix}
+            \displaystyle \pdv{x}{u} & \displaystyle  \pdv{x}{w} \\[1em]
+            \displaystyle  \pdv{y}{u} & \displaystyle \pdv{y}{w}
+        \end{vmatrix} = \begin{vmatrix}
+            1 & 0 \\
+            1 & 2
+        \end{vmatrix} = 2.
+    \]
+    Hence, the joint density function of $U$ and $W$ is
+    \begin{align*}
+        U,W \sim g_{U,W}(u,w) &= f_{X,Y}(u, 2w+u)\, |J|\\
+        &= \frac{1}{4} \exp \left[ - \frac{1}{2}(u + 2w + u) \right] \times |2|\\
+        &= \frac{1}{2}e^{-(u+w)},\quad \text{ if } u > 0;\> w \in \mathbb{R}.
+    \end{align*}
+    Therefore, the marginal density function of $W$ is
+    \begin{align*}
+        W \sim g_2(w) &= \int^\infty_0 \frac{1}{2} e^{-(u+w)} \, \mathrm{d}u\\
+        &= \frac{1}{2}e^{-w} \int^\infty_0 e^{-u} \, \mathrm{d}u\\
+        &= \frac{1}{2}e^{-w} \left[ -e^{-u} \right]^\infty_0\\
+        &= \frac{1}{2}e^{-w} \left[ 1 - \lim_{t \to \infty} e^{-t} \right]\\
+        &= \frac{1}{2}e^{-|w|}, \quad w \in \mathbb{R}.
+    \end{align*}
+    In fact, $W$ is known as \textbf{double exponential distribution}.
+\end{solution}
+
 \section{Student t's distribution}
 
 \begin{theorem}[t-distribution]
