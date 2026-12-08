@@ -1,6 +1,21 @@
 \chapter{Random Variables}
 
-\section{Density function}
+We begin the discussion with a simple experiment: tossing a fair coin 
+and let the sample space associated with this experiment be $\Omega = \{H, T\}$,
+where $H$ and $T$ represent heads and tails, respectively. Let $X$ be a function 
+such that $X(T) = 0$ and $X(H) = 1$. Thus $X$ is said to be a real-valued 
+function defined on the sample space $\Omega$ which takes the elements from $\Omega$ 
+to a space of reals $\mathcal{R}_X = \{0,1\}$.
+
+\begin{definition}[Random variable]
+    Consider a random experiment with a sample space $\Omega$. A function 
+    $X$, which maps each element $\omega \in \Omega$ one-to-one and onto one 
+    number $X(\omega) = x$, is called a \textbf{random variable}.
+    The \textbf{space} (or \textbf{range}) is
+    \begin{equation}
+        \mathcal{R}_X = \{ x \> | \> x = X(\omega), \omega \in \Omega \}.
+    \end{equation}
+\end{definition}
 
 By definition, a \index{random variable} $X$ is a function with domain the sample
  space and range a subset of the real numbers. For example, in rolling two
@@ -10,8 +25,40 @@ By definition, a \index{random variable} $X$ is a function with domain the sampl
  The notation $X(s) = x$ means that $x$ is the value associated with the out
 come s by the random variable $X$
 
-There are three types of random variables: discrete random variables, con
-tinuous random variables, and mixed random variables.
+There are several types of random variables: discrete random variables, continuous random variables, and mixed random variables.
+
+\begin{example}
+    Consider an experiment in which a coin is tossed ten times. What is the sample space of this experiment? 
+    How many elements are in this sample space? Define a random variable 
+    for this sample space and then find the space of the random variable.
+\end{example}
+\begin{solution}
+    The sample space of this experiment is given by
+    \[
+        \Omega = \{ s \> | \> s \text{ is a sequence of } 10 \text{ tosses}\}.
+    \]
+    The cardinality of $\Omega$ is 
+    \[
+        |\Omega| = 2^{10}.
+    \]
+    Let $X : \Omega \to \mathbb{R}$ be a function from the sample space $\Omega$ into the 
+    set of real numbers. Defined as follows:
+    \[
+        X(s) = \text{number of heads in sequence } s.
+    \]
+    Then $X$ is a random variable. For example, consider we obtained the sequence 
+    \[
+        \textcolor{red}{HH}TTT\textcolor{red}{H}TT\textcolor{red}{HH}
+    \]
+    This $X$ maps the sequence above to $5 \in \mathbb{R}$, that is
+    \[
+        X(\textcolor{red}{HH}TTT\textcolor{red}{H}TT\textcolor{red}{HH}) = 5.
+    \]
+    The space of this random variable $X$ is 
+    \[
+        \mathcal{R}_X = \{ 0, 1, 2, \ldots, 10 \}.
+    \]
+\end{solution}
 
 \begin{example}
     A committee of 4 is selected from a group consisting of 5 men and 5 women. 
@@ -33,6 +80,15 @@ tinuous random variables, and mixed random variables.
         \end{tabular}
     \end{center}
 \end{solution}
+
+\begin{definition}
+    If the space of random variable $X$ is \textit{countable}, then $X$ is called a \textbf{discrete random variable}. 
+    In contrast, If the space of random variable $X$ is \textit{uncountable}, then $X$ is called a \textbf{continuous random variable}. 
+\end{definition}
+
+\section{Discrete random variables}
+
+
 
 \section{Cumulative Distribution}
 First, we prove that the probability is a continuous set function. In order to do that, we 
@@ -365,9 +421,9 @@ $B$ less reliable variation to the mean.
 A Bernoulli trial is an experiment with only two outcomes: \textbf{Success} and \textbf{failure}. 
 The probability of a success is denoted by $p$ and that of a failure by $q=1-p$. Moreover, 
 $p$ and $q$ are related by the formula
-\[
-    p + q = 1.
-\]
+\begin{equation}
+    p + q = 1 \quad \text{where } 0 < p,q < 1.
+\end{equation}
 
 A Bernoulli experiment is a sequence of independent Bernoulli trials. Let $X$ represent the number of successes 
 that occur in $n$ independent Bernoulli trials. Then $X$ is said to be a Binomial random variable $(n,p)$. 
@@ -377,7 +433,7 @@ If $n = 1$, then $X$ is said to be a Bernoulli random variable.
     Let $(\Omega, \mathbb{P})$ be a probability space, let $p \in [0,1]$ and let $X_1, X_2, \ldots, X_n : \Omega \to \{0, 1\}$ be 
     independent random variables such that each $X_i \sim \text{Bernoulli}(p)$. Then 
     \[
-        X_1 + X_2 + \cdots + X_n \sim \text{Bin}(n,p).
+        X_1 + X_2 + \cdots + X_n \sim BIN(n,p).
     \]
 \end{theorem}
 
@@ -418,7 +474,86 @@ A geometric random variable models the number of successive independent
     \end{enumerate}
 \end{solution}
 
-\section{Continuous Probability Distributions}
+\section{Negative Binomial Distribution}
+
+Let $X$ denote the trial number on which the $r$-th success occurs 
+in a sequence of independent Bernoulli trials with success probability $p$. 
+This is equivalent to saying that the random variable $X$ represents 
+the number of trials needed to achieve the $r$-th successes. 
+
+\begin{align*}
+    \mathbb{P}[X = x] &= \mathbb{P}(\text{First } x - 1 \text{ trials contain } r - 1 \text{ successes and the } x\text{-th trial is a success})\\
+    &= { x - 1 \choose r - 1} p^{r-1} (1-p)^{x-r} \cdot p\\
+    &= { x - 1 \choose r - 1} p^{r} (1-p)^{x-r}\\
+\end{align*}
+
+A negative binomial distribution will be appropriate for modeling 
+if the counts of an event which occurs in clusters such as:
+\begin{itemize}
+    \item \textbf{Games and Sports}: the number of attempts until 
+a player achieves a fixed number of successes.
+    \item \textbf{Manufacturing and Quality control}: number of items inspected 
+    until a certain number of defective items are found.
+    \item \textbf{Clinical Studies}: number of individuals tested until a certain number of positive cases are identified.
+    until the desired number of outcomes is observed. 
+\end{itemize}
+
+\begin{example}
+    What is the probability that the $5$-th head is observed on the 
+    tenth toss of a fair coin?
+\end{example}
+\begin{solution}
+    Let $X$ denote the number of tosses until the $5$-th head is observed. 
+    Then $X$ is a negative binomial random variable with parameters $r = 5$ 
+    and $p = \mfrac{1}{2}$. Thus
+    \begin{align*}
+        \mathbb{P}[\text{5-th head on 10-th toss}] &= \mathbb{P}[X = 10]\\
+        &= { 10 - 1 \choose 5 - 1} \left( \frac{1}{2} \right)^5 \left( 1 - \frac{1}{2} \right)^{10-5}\\
+        &= \frac{63}{512}.
+    \end{align*}
+\end{solution}
+
+\begin{theorem}
+    Let $r$ be a nonzero positive integer. Then 
+    \begin{equation}
+        (1 - y)^{-r} = \sum^\infty_{x = r} {x-1 \choose r-1} y^{x-r}
+    \end{equation}
+    where $|y| < 1$.
+\end{theorem}
+\begin{proof}
+    This theorem can be proved using the geometric series 
+    \begin{equation}
+        \sum^\infty_{n=0} y^n = \frac{1}{1-y}, \quad |y| < 1.
+    \end{equation}
+    Differentiating both sides with respect to $y$ gives
+    \begin{equation}
+        \sum^\infty_{n-1=0} n y^{n-1} = (1-y)^{-2}
+    \end{equation}
+    Differentiating both sides again for 2nd time gives
+    \begin{equation}
+        \sum^\infty_{n-2=0} n(n-1) y^{n-2} = 2(1-y)^{-3}
+    \end{equation}
+    Continuing this process for $k$-th time gives
+    \[
+        \sum^\infty_{n-k=0} n(n-1)\cdots(n-k+1) y^{n-k} = k!\, (1-y)^{-(k+1)}
+    \]
+\end{proof}
+
+\subsection{Relationship between Binomial and Negative Binomial distribution}
+
+If $X \sim BIN(n,p)$ and $Y \sim NB(n,p)$ each denotes the number of trials required to 
+get $r$-th success in a sequence of independent Bernoulli trials. Then
+
+\section{Continuous Random variables}
+
+In the last section, we discussed discrete random variables. There is another 
+class of random variables is widely used in statistical studies which 
+is the class of continuous random variables.
+
+\begin{definition}
+    A random variable is \textbf{continuous} if its cumulative distribution 
+    function $F_X(x)$ is a continuous function for all $x \in R$.
+\end{definition}
 
 \subsection{Uniform Probability Distribution}
 
@@ -548,71 +683,6 @@ the same lifetime distribution as a ``new`` functioning component, or that
 component is not subject to failure. If a non-negative continuous 
 random variable $X$ have memoryless property, then $X$ must have an exponential 
 distribution.
-
-\section{Negative Binomial Distribution}
-
-Let $X$ denote the trial number on which the $r$-th success occurs 
-in a sequence of independent Bernoulli trials with success probability $p$. 
-This is equivalent to saying that the random variable $X$ represents 
-the number of trials needed to achieve the $r$-th successes. 
-
-\begin{align*}
-    \mathbb{P}[X = x] &= \mathbb{P}(\text{First } x - 1 \text{ trials contain } r - 1 \text{ successes and the } x\text{-th trial is a success})\\
-    &= { x - 1 \choose r - 1} p^{r-1} (1-p)^{x-r} \cdot p\\
-    &= { x - 1 \choose r - 1} p^{r} (1-p)^{x-r}\\
-\end{align*}
-
-A negative binomial distribution will be appropriate for modeling 
-if the counts of an event which occurs in clusters such as:
-\begin{itemize}
-    \item \textbf{Games and Sports}: the number of attempts until 
-a player achieves a fixed number of successes.
-    \item \textbf{Manufacturing and Quality control}: number of items inspected 
-    until a certain number of defective items are found.
-    \item \textbf{Clinical Studies}: number of individuals tested until a certain number of positive cases are identified.
-    until the desired number of outcomes is observed. 
-\end{itemize}
-
-\begin{example}
-    What is the probability that the $5$-th head is observed on the 
-    tenth toss of a fair coin?
-\end{example}
-\begin{solution}
-    Let $X$ denote the number of tosses until the $5$-th head is observed. 
-    Then $X$ is a negative binomial random variable with parameters $r = 5$ 
-    and $p = \mfrac{1}{2}$. Thus
-    \begin{align*}
-        \mathbb{P}[\text{5-th head on 10-th toss}] &= \mathbb{P}[X = 10]\\
-        &= { 10 - 1 \choose 5 - 1} \left( \frac{1}{2} \right)^5 \left( 1 - \frac{1}{2} \right)^{10-5}\\
-        &= \frac{63}{512}.
-    \end{align*}
-\end{solution}
-
-\begin{theorem}
-    Let $r$ be a nonzero positive integer. Then 
-    \begin{equation}
-        (1 - y)^{-r} = \sum^\infty_{x = r} {x-1 \choose r-1} y^{x-r}
-    \end{equation}
-    where $|y| < 1$.
-\end{theorem}
-\begin{proof}
-    This theorem can be proved using the geometric series 
-    \begin{equation}
-        \sum^\infty_{n=0} y^n = \frac{1}{1-y}, \quad |y| < 1.
-    \end{equation}
-    Differentiating both sides with respect to $y$ gives
-    \begin{equation}
-        \sum^\infty_{n-1=0} n y^{n-1} = (1-y)^{-2}
-    \end{equation}
-    Differentiating both sides again for 2nd time gives
-    \begin{equation}
-        \sum^\infty_{n-2=0} n(n-1) y^{n-2} = 2(1-y)^{-3}
-    \end{equation}
-    Continuing this process for $k$-th time gives
-    \[
-        \sum^\infty_{n-k=0} n(n-1)\cdots(n-k+1) y^{n-k} = k!\, (1-y)^{-(k+1)}
-    \]
-\end{proof}
 
 \section{Gamma Distribution}
 
