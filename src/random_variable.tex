@@ -86,9 +86,114 @@ There are several types of random variables: discrete random variables, continuo
     In contrast, If the space of random variable $X$ is \textit{uncountable}, then $X$ is called a \textbf{continuous random variable}. 
 \end{definition}
 
-\section{Discrete random variables}
+\section{Probability density function}
 
+First, we consider the discrete case, 
+\begin{definition}[Probability density function]
+    Let $\mathcal{R}_X$ be the space of the random variable $X$. The 
+    function $f_X : \mathcal{R}_X \to \mathbb{R}$ defined by
+    \begin{equation}
+        f_X(x) = \mathbb{P}[X = x] \quad \text{for } x \in \mathcal{R}_X
+    \end{equation}
+    is called the \textbf{probability density function} or \textbf{probability mass function} of $X$.
+\end{definition}
+Then the induced probability distribution, said $\mathbb{P}(\cdot)$, of $X$ is
+\begin{equation}
+    \mathbb{P}(A) := \sum_{a_i \in A} f_X(a_i), \quad A \subset \mathcal{R}_X.
+\end{equation}
 
+\begin{example}[First Roll in the Game of Craps]
+    Let $X$ be the sum of upfaces on a roll of a pair of fair 6-sided dice, each labelled with 
+    the number 1 through 6 on it. The sample space is 
+    \[
+        \Omega = \{ (i, j) \> | \> i,j = 1,2,3,4,5,6 \}.
+    \]
+    Since the dice are fair, each faces are possesed with equal probability. Thus
+    \[
+        \mathbb{P}[(i,j)] = \frac{1}{6^2} = \frac{1}{36} \quad \text{for } i,j=1,2,3,4,5,6.
+    \]
+    The random variable $X$, is $X(i,j) = i + j$.
+\end{example}
+
+\begin{theorem}
+    If $X$ is a discrete random variable with space $\mathcal{R}_X$ and with probability density function 
+    $f_X(x)$, then
+    \begin{enumerate}
+        \item $f_X(x) \geq 0$ for all $x$ in $\mathcal{R}_X$, and
+        \item $\displaystyle \sum_{x \in \mathcal{R}_X} f_X(x) = 1$.
+    \end{enumerate}
+\end{theorem}
+\begin{proof}
+    Let $X$ be a discrete random variable defined on a sample space $\Omega$ with probability 
+    measure $\mathbb{P}$. 
+    \begin{enumerate}
+        \item Consider a specific event $A$ within the sample space $\Omega$, consisting 
+            of all outcomes $\omega$ that map to $x$, that is,
+            \begin{equation}
+                A = \{ \omega \in \Omega \> | \> X(\omega) = x \}.
+            \end{equation}
+            Furthermore, we define the probability mass function $f_X(x)$ for all $x$ in space $\mathcal{R}_X$,
+            We write
+            \begin{equation}
+                f_X(x) = \mathbb{P}(A) = \mathbb{P}(X = x).
+            \end{equation}
+            According to the foundational axioms of probability of Kolmogorov, the probability 
+            of \textit{any} valid event in the sample space must be a non-negative real number, Hence
+            \begin{equation}
+                \mathbb{P}(A) \geq 0 \implies \mathbb{P}\left( \{ \omega \in \Omega \> | \> X(\omega) = x \} \right) \geq 0
+                \implies \mathbb{P}(X = x) \geq 0.
+            \end{equation}
+            Therefore $f_X(x) \geq 0$. So it is done. Now we proceed to prove that the sum of all probabilities
+            equals one.
+        
+        \item We continue make use of Kolmogorov's axioms. Consider the sample space $\Omega$ is 
+            made up of mutually exclusive events $E_1, E_2, \ldots, E_n$ such that
+            \begin{equation}
+                E_i = \{ \omega \in \Omega \> | \> X(\omega) = x_i \}
+            \end{equation}
+            and
+            \begin{equation}
+                E_1 \cup E_2 \cup \cdots E_n = \Omega \quad \text{ and } \quad 
+                E_i \cap E_j = \varnothing \text{ for } i \neq j.
+            \end{equation}
+            By axiom, the probability measures of sample space is equals one, $\mathbb{P}(\Omega) = 1$. Hence
+            \begin{align*}
+                \mathbb{P}(\Omega) = 1 &\implies \mathbb{P}(E_1 \cup E_2 \cup \cdots E_n) = 1\\
+                &\implies \mathbb{P}(E_1) + \mathbb{P}(E_2) + \cdots + \mathbb{P}(E_n) = 1\\
+                &\implies \mathbb{P}(X=x_1) + \mathbb{P}(X=x_2) + \cdots + \mathbb{P}(X = x_n) = 1\\
+                &\implies f_X(x_1) + f_X(x_2) + \cdots + f_X(x_n) = 1
+            \end{align*}
+            where $\{ x_1, x_2, \ldots, x_n \} = \mathcal{R}_X$. The proof is completed.
+    \end{enumerate}
+\end{proof}
+
+\begin{example}
+    If the probability mass function of a discrete random variable $X$ with space 
+    $\mathcal{R}_X = \{1, 2, \ldots, 12\}$ is given by
+    \[
+        f_X(x) = k\left( x^2 - 3x + 2 \right).
+    \]
+    Find the value of the constant $k$.
+\end{example}
+\begin{solution}
+    By previous theorem, we have
+    \begin{align*}
+        1 &= \sum_{x \in \mathcal{R}_X} f_X(x)\\
+        &= \sum^{12}_{x=1}  k\left( x^2 - 3x + 2 \right)\\
+        &= k \left( \sum^{12}_{x=1} x^2 - 3 \sum^{12}_{x=1} x + 2 \sum^{12}_{x=1} 1 \right)\\
+    \end{align*}
+    Applying the formulae of summations
+    \[
+        \sum^n_{k=1} k = \frac{n(n+1)}{2} \quad \text{ and } \quad 
+        \sum^n_{k=1} k^2 = \frac{n(n+1)(2n + 1)}{6},
+    \]
+    we have
+    \begin{align*}
+        k \left[ \frac{12(13)(2 \times 12 + 1)}{6} - 3 \times \frac{12(12 + 1)}{2} + 2(12) \right] = 1
+        &\implies k[650 - 234 + 24] = 1\\
+        &\implies k = \frac{1}{440}.
+    \end{align*}
+\end{solution}
 
 \section{Cumulative Distribution}
 First, we prove that the probability is a continuous set function. In order to do that, we 
@@ -213,6 +318,75 @@ need the following definitions:
         This implies that $\mathbb{P}[X \leq a] < \mathbb{P}[X \leq b]$. Hence, $F(a) < F(b)$.
     \end{enumerate}
 \end{proof}
+
+\begin{theorem}
+    Let $X$ be a random variable with the cumulative distribution 
+    function $F_X$. Then for $a < b$,
+    \begin{equation}
+        \mathbb{P}(a < X \leq b) = F_X(b) - F_X(a). 
+    \end{equation}
+\end{theorem}
+\begin{proof}
+    Notice that 
+    \begin{equation}
+        \{ -\infty < X \leq b \} = \{ -\infty < X \leq a \} \cup 
+        \{ a < X \leq b \}
+    \end{equation}
+    and we can write
+    \begin{equation}
+        \{ a < X \leq b \} = \{ -\infty < X \leq b \} \setminus \{ -\infty < X \leq a \}.
+    \end{equation}
+    The proof of the result follows immediately because the union on the right side of this equation is 
+    a \textit{disjoint union}.
+\end{proof}
+
+\begin{example}
+    Let $X$ be the lifetime in years of a laser printer. Assume that $X$ 
+    has the cumulative distribution function
+    \[
+        F_X(x) = \begin{cases}
+            0 & \text{if } x < 0\\
+            1 - e^{-x} & \text{if } 0 \leq x\\
+        \end{cases}
+    \]
+    Find the probability that a laser printer has a lifetime between three and five years.
+\end{example}
+\begin{solution}
+    The probability that a laser printer has a lifetime between three and five years is given by
+    \[
+        \mathbb{P}(3 < X \leq 5) = (1 - e^{-5}) - (1 - e^{-3}) = e^{-3} - e^{-5} = 
+        \fbox{$0.043049$}.
+    \]
+\end{solution}
+
+\begin{example}
+    After medical treatment for a certain illness, it is observed 
+    that the time until the patient is released from the hospital, $X$, 
+    has cdf
+    \[
+        F_X(x) = \begin{cases}
+            0 & \text{if } x < 1\\
+            (\log_{80} x)^2 & \text{if } 1 \leq x < 80\\
+            1 & \text{if } x \geq 80
+        \end{cases}.
+    \]
+    Calculate 75th percentile of the time until release.
+\end{example}
+\begin{solution}
+    We want to look for the value where the cumulative distribution reaches 75th percentile. 
+    In other words, we want to find an $x$ so that 
+    \[
+        F_X(x) - F_X(1) = \mathbb{P}(1 \leq X < x) = \frac{3}{4}.
+    \]
+    From the equation above,
+    \begin{align*}
+        F_X(x) - F_X(1) = \frac{3}{4} &\implies (\log_{80} x)^2 - (\log_{80} 1)^2 = \frac{3}{4}\\
+        &\implies \left( \frac{\ln x}{\ln 80}\right)^2 - 0 = \frac{3}{4}\\
+        &\implies \ln x = (\ln 80) \sqrt{\frac{3}{4}}\\
+        &\implies x = e^{\ln 80 \sqrt{3/4}} = \fbox{$44.47585$}.
+    \end{align*}
+    Thus the 75th percentile is around $44.48$.
+\end{solution}
 
 \begin{example}
     Let $X$ be a random variable with probability density function
