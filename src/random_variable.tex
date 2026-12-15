@@ -359,34 +359,55 @@ need the following definitions:
     \]
 \end{solution}
 
+\begin{theorem}
+    If $F_X(x)$ is the cumulative distribution function of a continuous 
+    random variable $X$, then the probability density function 
+    $f_X(x)$ of $X$ is the derivative of $F_X(x)$, that is,
+    \begin{equation}
+        \odv*{}{x} F_X(x) = f_X(x).
+    \end{equation}
+\end{theorem}
+\begin{proof}
+    By the Fundamental Theorem of Calculus, we get
+    \begin{align*}
+        \odv*{}{x} F_X(x) = \odv*{}{x} \left(\int^x_{-\infty} f_X(t) \, \mathrm{d}t \right) = f_X(x).
+    \end{align*}
+\end{proof}
+This theorem tells us that if the random variable is continuous, then we can
+find the pdf given cdf by taking the derivative of the cdf. Recall that for
+discrete random variable, the pdf at a point in space of the random variable
+can be obtained from the cdf by taking the diﬀerence between the cdf at the
+point and the cdf immediately below the point.
+
 \begin{example}
-    After medical treatment for a certain illness, it is observed 
-    that the time until the patient is released from the hospital, $X$, 
-    has cdf
+    A random variable $X$ has the cumulative distribution function
     \[
         F_X(x) = \begin{cases}
             0 & \text{if } x < 1\\
-            (\log_{80} x)^2 & \text{if } 1 \leq x < 80\\
-            1 & \text{if } x \geq 80
+            \displaystyle \frac{x^2 -2x + 2}{2} & \text{if } 1 \leq x < 2\\[0.5em]
+            1 & \text{if } x \geq 2
         \end{cases}.
     \]
-    Calculate 75th percentile of the time until release.
+    Find the probability mass function of $X$.
 \end{example}
 \begin{solution}
-    We want to look for the value where the cumulative distribution reaches 75th percentile. 
-    In other words, we want to find an $x$ so that 
+    The probability mass function of $X$ is given by
     \[
-        F_X(x) - F_X(1) = \mathbb{P}(1 \leq X < x) = \frac{3}{4}.
+        f_X(x) = \begin{cases}
+            \displaystyle \odv*{}{x} \left(\frac{x^2 -2x + 2}{2} \right) 
+            = \frac{1}{2}(2x - 2) = x - 1 & \text{if } 1 \leq x < 2\\[0.6em]
+            0 & \text{otherwise} 
+        \end{cases}.
     \]
-    From the equation above,
-    \begin{align*}
-        F_X(x) - F_X(1) = \frac{3}{4} &\implies (\log_{80} x)^2 - (\log_{80} 1)^2 = \frac{3}{4}\\
-        &\implies \left( \frac{\ln x}{\ln 80}\right)^2 - 0 = \frac{3}{4}\\
-        &\implies \ln x = (\ln 80) \sqrt{\frac{3}{4}}\\
-        &\implies x = e^{\ln 80 \sqrt{3/4}} = \fbox{$44.47585$}.
-    \end{align*}
-    Thus the 75th percentile is around $44.48$.
 \end{solution}
+
+\begin{example}
+    Suppose the sigmoid function
+    \[
+        \sigma(x) = \frac{1}{1+e^{-x}}
+    \]
+    is the cumulative 
+\end{example}
 
 \begin{example}
     Let $X$ be a random variable with probability density function
@@ -431,6 +452,45 @@ need the following definitions:
 
 \section{Percentiles and Quantiles}
 
+\begin{definition}[Percentile]
+    A $100p$-th percentile of the distribution of a random 
+    variable $X$ is any real number $q$ satisfying
+    \begin{equation}
+        \mathbb{P}(-\infty < X \leq q) = p \quad 
+        \text{ and } \quad \mathbb{P}(X > q) = 1 - p
+    \end{equation}
+    where $0 < p,q < 1$.
+\end{definition}
+
+\begin{example}
+    After medical treatment for a certain illness, it is observed 
+    that the time until the patient is released from the hospital, $X$, 
+    has cdf
+    \[
+        F_X(x) = \begin{cases}
+            0 & \text{if } x < 1\\
+            (\log_{80} x)^2 & \text{if } 1 \leq x < 80\\
+            1 & \text{if } x \geq 80
+        \end{cases}.
+    \]
+    Calculate 75th percentile of the time until release.
+\end{example}
+\begin{solution}
+    We want to look for the value where the cumulative distribution reaches 75th percentile. 
+    In other words, we want to find an $x$ so that 
+    \[
+        F_X(x) - F_X(1) = \mathbb{P}(1 \leq X < x) = \frac{3}{4}.
+    \]
+    From the equation above,
+    \begin{align*}
+        F_X(x) - F_X(1) = \frac{3}{4} &\implies (\log_{80} x)^2 - (\log_{80} 1)^2 = \frac{3}{4}\\
+        &\implies \left( \frac{\ln x}{\ln 80}\right)^2 - 0 = \frac{3}{4}\\
+        &\implies \ln x = (\ln 80) \sqrt{\frac{3}{4}}\\
+        &\implies x = e^{\ln 80 \sqrt{3/4}} = \fbox{$44.47585$}.
+    \end{align*}
+    Thus the 75th percentile is around $44.48$.
+\end{solution}
+
 \subsection{Mode}
 In the discrete case, the mode is the value that is most likely to be sampled. In the continuous 
 case, the mode is where $f(x)$ is at its peak.
@@ -459,10 +519,9 @@ case, the mode is where $f(x)$ is at its peak.
     \end{align*}
 \end{solution}
 
-By inspection, $\displaystyle \odv[order=2]{f}{x} < 0$. And so $\displaystyle \odv{f}{x} = 0$ is maximum point in $(0, 5)$. Solve 
+By inspection, $\displaystyle \odv[order=2]{f}{x} < 0$. And so $\displaystyle \odv{f}{x} = 0$ is maximum point. Solve 
 for $x$ of the following equation:
-\[
-\frac{2cx-cx^4}{(1+x^3)^2} = 0 
+\[\frac{2cx-cx^4}{(1+x^3)^2} = 0 
 \]
 Since $(1+x^3)^2 > 0$, we can remove it safely from the equation. Then 
 \begin{align*}
@@ -473,7 +532,7 @@ Since $(1+x^3)^2 > 0$, we can remove it safely from the equation. Then
 
 Since $x$ cannot be zero, thus the mode is $\sqrt[3]{2} = 1.26$.
 
-\section{Expected Value and Moments}
+\section{Expected Value and Variance}
 
 For a random variable $X$, the expected value is denoted $\mathbb{E}[X]$, or $\mu_X$ or simply $\mu$.
 The expected value is called the expectation of $X$, which is the "average" over the range of values 
@@ -520,6 +579,26 @@ that distribution $X$ can be. You may said the expectation is the "center" of th
     So the expected value of a die rolled is 3.5.
 \end{example}
 
+\subsection{Variance}
+Variance is a measure of the ``dispersion`` of $X$ about the mean. A large variance indicates significant levels of probability or density from points far away 
+from the mean. The variance must be always positive (Since everything is squared). The 
+variance of $X$ is equal to zero only if $X$ is a fixed single point and with probability 1 
+at that point; In other words, the function of $X$ is a constant function (For example, $x \sim f_X(x) = 6$, then $Var[X] = 0$).
+
+\begin{definition}[Variance]
+    Let $X$ be a random variable with mean $\mu = \mathbb{E}[X]$. Then the 
+    variance of $X$, $\var(X)$, id defined to be
+    \begin{equation}
+        \var(X) = \mathbb{E}[(X - \mu)^2] = \mathbb{E}[X^2] - \mu^2.
+    \end{equation}
+\end{definition}
+The standard deviation of the random variable $X$ is the square root of variance. That is,
+\begin{definition}[Standard Deviation]
+    \begin{equation}
+        \text{StdDev}(X) = \sigma_X = \sqrt{\sigma^2_X} = \sqrt{\mathbb{E}[X^2] - \mu^2}.
+    \end{equation}
+\end{definition}
+
 \begin{example}
     If $f(x) = (k + 1)x^2$ for $0 < x < 1$, find the moment generating function.
 \end{example}
@@ -539,25 +618,6 @@ that distribution $X$ can be. You may said the expectation is the "center" of th
     \end{align*}
 \end{solution}
 
-
-\subsection{Variance}
-
-Variance is a measure of the "dispersion" of $X$ about the mean. 
-
-\begin{definition}[Variance]
-    The variance of distribution $X$ is sum of squared loss
-    \begin{equation}
-        Var[X] := \mathbb{E}_X (X_i - \mu_X)^2 = \mathbb{E}[X^2] - (\mathbb{E}[X])^2
-    \end{equation}
-\end{definition}
-
-A large variance indicates significant levels of probability or density from points far away 
-from the mean. The variance must be always $\geq 0$ (Since everything is squared). The 
-variance of $X$ is equal to zero only if $X$ is a fixed single point and with probability 1 
-at that point; In other words, the function of $X$ is a constant function (For example, $x \sim f_X(x) = 6$, then $Var[X] = 0$).
-
-The standard deviation of the random variable $X$ is the square root 
-
 \begin{theorem}[Chebyshev's Theorem]
     Let $X$ be a random variable with mean $\mu_X$ and finite variance $\sigma^2$. 
     Then,
@@ -570,6 +630,24 @@ The standard deviation of the random variable $X$ is the square root
     \end{equation}
     for some constant $k > 0$.
 \end{theorem}
+\begin{proof}
+    Using Markov's inequality and take $u(X) = (X - \mu)^2$ 
+    and $c = k^2\sigma^2$. Then we have
+    \begin{equation}
+        \mathbb{P} \left[ (X - \mu^2) \geq k^2\sigma^2 \right] \leq 
+        \frac{\mathbb{E}[(X - \mu)^2]}{k^2 \sigma^2}.
+    \end{equation}
+    Notice that the numerator of the right-hand member of the preceding inequality is 
+    $\sigma^2$. The inequality can be rewrite as 
+    \begin{equation}
+        \mathbb{P}[\,|X - \mu_X| \geq k\sigma] \leq \frac{1}{k^2}.
+    \end{equation}
+    which is the desired result.
+\end{proof}
+
+Chebyshev's inequality states that $1 / k^2$ is the upper bound for the probability 
+$\mathbb{P}(|X - \mu| \geq k\sigma)$.
+
 
 \subsection{The Coefficient of Variation}
 \begin{definition}[Coefficient of Variation]
@@ -858,6 +936,21 @@ component is not subject to failure. If a non-negative continuous
 random variable $X$ have memoryless property, then $X$ must have an exponential 
 distribution.
 
+\begin{example}
+    The lifetime of a car windshield is exponentially distributed with mean 9 years.
+    Calculate the variance of the lifetime of a car windshield, given that it has lasted at least
+five years.
+\end{example}
+\begin{solution}
+    Let $X$ to be the lifetime of a car windshield. $X$ is exponentially distributed and thus
+    memoryless. Adding a constant does not affect variance. So
+    \begin{align*}
+        \var(X \> | \> X \geq 5) &= \var(X - 5 \> | \> X \geq 5)\\
+        &= \var(X)\\
+        &= 9^2 = \fbox{$81$}.
+    \end{align*}
+\end{solution}
+
 \section{Gamma Distribution}
 
 Some random variables can yield distributions of data are skewed right and is non-symmetric.
@@ -917,3 +1010,120 @@ Some random variables can yield distributions of data are skewed right and is no
     \end{align*}
     and we are done.
 \end{proof}
+
+\section*{Tutorials}
+
+\begin{mdframed}
+    \vspace{-0.25cm}
+    \hspace{-0.25cm}
+    \begin{Exercise}
+        A container of 8 RTX series graphics cards includes 3 that are defective. 
+        Let $X$ be the random variable representing the number of defective graphic cards 
+        in a shipment of 4.
+        \begin{enumerate}
+            \item What is the space of the random variable $X$?
+            \item If four of the 
+        graphic cards are chosen at random for shipment to a data center, how many defective 
+        cards can they expect?
+        \end{enumerate}
+    \end{Exercise}
+
+    \begin{Exercise}
+        Let $X$ be a random variable with probability density function
+        \[
+            f_X(x) = \frac{2}{3^x} \quad \text{for } x=1,2,3,\ldots
+        \]
+        Find the probability that $X$ is even.
+    \end{Exercise}
+
+    \begin{Exercise}
+        The lifespan, in years, of a certain type of battery has density function
+        \[
+            f_X(x) = \begin{cases}
+                0.80 & \text{for } 0 \leq x \leq 0.5\\
+                0.30 & \text{for } 0 < x \leq 1.5\\
+                0.10 & \text{for } 1.5 < x \leq 3.5\\
+                0.04 & \text{for } 3.5 < x \leq 6\\
+                0 & \text{otherwise}
+            \end{cases}.
+        \]
+        Calculate the median lifespan, in years, for this type of battery.
+    \end{Exercise}
+
+    \begin{Exercise}
+        Let the random variable $X$ have the density function
+        \[
+            f_X(x) = \begin{cases}
+                kx &  \text{for } 0 \leq x \leq \sqrt{\frac{2}{k}}\\
+                0 & \text{otherwise}
+            \end{cases}.
+        \]
+        If the mode of this distribution is at $x = \frac{\sqrt{2}}{4}$, then what is 
+        the median of $X$.
+    \end{Exercise}
+
+    \begin{Exercise}
+        An insurer's medical reimbursements have density function
+        \[
+            f(x) = \begin{cases}
+                a\, xe^{-x^2} & \text{for } 0 < x < 1\\
+                0 & \text{otherwise}
+            \end{cases}
+        \]
+        where $a$ is constant. Calculate the mode of the medical reimbursements.
+    \end{Exercise}
+
+    \begin{Exercise}
+        Suppose $X$ has the distribution
+        \[
+            F(x) = 1 - \sum^3_{k=0} \frac{x^k e^{-x}}{k!} \quad 
+            \text{for } x > 0.
+        \]
+        Find the probability mass function of $X$.
+    \end{Exercise}
+
+    \begin{Exercise}
+        The number of claims $X$ on a health insurance policy is a random variable with
+        $\mathbb{E}(X^2) = 61$ and $\mathbb{E}[(X - 1)^2] = 47$.
+
+        Calculate the standard deviation of the number of claims.
+    \end{Exercise}
+
+    \begin{Exercise}
+        Ten cards from a deck of playing cards are in a box: two {\color{red} $\blacklozenge$}, three {\color{black} $\spadesuit$}, and five
+{\color{red} $\heartsuit $}. Two cards are randomly selected without replacement.
+Calculate the variance of the number of {\color{red} $\heartsuit $} selected, given that no {\color{black} $\spadesuit$} is
+selected.
+    \end{Exercise}
+
+    \begin{Exercise}
+        Losses are uniformly distributed on the interval $[0, 500]$. An insurance policy has a fixed
+deductible for each loss. The expected value of the claim payment on a random loss
+is 90.
+
+Calculate the deductible.
+
+[Hint] The insurance claim payout, $Y$, with deductible $d$ is 
+\[
+    Y = \begin{cases}
+        X - d & \text{if } X > d\\
+        0 &\text{if } X \leq d
+    \end{cases}.
+\]
+where $X$ is the covered loss.
+    \end{Exercise}
+
+    \begin{Exercise}
+        Grades on a final exam are uniformly distributed over the interval $[65, 95]$.
+        Calculate the probability that a randomly selected student's grade is within one standard
+deviation of the mean.
+    \end{Exercise}
+
+    \begin{Exercise}
+        If the random variable $X$ is normal with mean 1 and standard deviation 2, then
+        find the probability
+        \[
+            \mathbb{P} \left( X - 2 \leq \frac{8}{X} \right).
+        \]
+    \end{Exercise}
+\end{mdframed}
