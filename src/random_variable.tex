@@ -452,6 +452,11 @@ point and the cdf immediately below the point.
 
 \section{Percentiles and Quantiles}
 
+A $100 p$-th percentile is a measure of location for the 
+probability distribution in the sense that quantile $q$ divides the 
+distribution mass into two parts: one having probability mass $p$, 
+and other having probability mass $1 - p$, where $0 < p < 1$.
+
 \begin{definition}[Percentile]
     A $100p$-th percentile of the distribution of a random 
     variable $X$ is any real number $q$ satisfying
@@ -490,6 +495,17 @@ point and the cdf immediately below the point.
     \end{align*}
     Thus the 75th percentile is around $44.48$.
 \end{solution}
+
+Here are more details about quartiles.
+The quartiles are three cut points -- $Q_1$, $Q_2$ and $Q_3$. It splits any distribution 
+into four roughly equal quarters.
+
+\begin{definition}[Quartiles]
+    The $25$th and $75$th percentiles of any distribution are called 
+    the \textit{lower} and \textit{upper} quartiles, write $Q_1$ and $Q_3$, respectively.
+
+    The $50$th percentile of any distribution is called the \textit{median}, abbreviate $Q_2$.
+\end{definition}
 
 \subsection{Mode}
 In the discrete case, the mode is the value that is most likely to be sampled. In the continuous 
@@ -569,6 +585,11 @@ that distribution $X$ can be. You may said the expectation is the "center" of th
     as what we expected.
 \end{proof}
 
+\begin{definition}
+    Let $X$ be a random variable with space $R_X$ and probability 
+    density function $f(x)$. The mean 
+\end{definition}
+
 \begin{example}
     Let $X$ be a random variable representing the value shown a fair six-sided die is rolled.
     Then $X \sim \text{discreteU}(\{1,2,3,4,5,6\})$, and $f_X(k) = \frac{1}{6}$ for each number.
@@ -598,25 +619,6 @@ The standard deviation of the random variable $X$ is the square root of variance
         \text{StdDev}(X) = \sigma_X = \sqrt{\sigma^2_X} = \sqrt{\mathbb{E}[X^2] - \mu^2}.
     \end{equation}
 \end{definition}
-
-\begin{example}
-    If $f(x) = (k + 1)x^2$ for $0 < x < 1$, find the moment generating function.
-\end{example}
-\begin{solution}
-    Since $f$ is a density function, thus $\int_{0}^{1} f(x) \mathrm{d}x = 1$, it follows that 
-    \[
-        (k+1)\times \frac{1}{3} = 1
-    \]
-    so that $k = 2$ and now $f(x) = 3x^2$ for $0 < x < 1$. Then the moment generating function is 
-    \begin{align*}
-        M_X(t) = \int_{0}^{1} e^{tx}(3x^2) \> \mathrm{d}x
-        &= \int_{0}^{1} 3x^2 \mathrm{d}\bigg( \frac{e^{tx}}{t}\bigg)\\
-        &= \frac{3x^2e^{tx}}{t} \bigg \vert^{x= 1}_{x=0} - \int_{0}^{1} \frac{6xe^{tx}}{t} \> \mathrm{d}x\\
-        &= \frac{3e^{t}}{t} - \left[ \frac{6xe^{tx}}{t^2} \bigg \vert^{x=1}_{x=0} - \int_{0}^{1} \frac{6xe^{tx}}{t^2} \> \mathrm{d}x \right]\\
-        &= \frac{3e^{t}}{t} - \frac{6e^{t}}{t^2} + \frac{6(e^t - 1)}{t^3}\\
-        &= \frac{e^t(6 - 6t + 3t^2)}{t^3} - \frac{6}{t^3}.
-    \end{align*}
-\end{solution}
 
 \begin{theorem}[Chebyshev's Theorem]
     Let $X$ be a random variable with mean $\mu_X$ and finite variance $\sigma^2$. 
@@ -648,6 +650,77 @@ The standard deviation of the random variable $X$ is the square root of variance
 Chebyshev's inequality states that $1 / k^2$ is the upper bound for the probability 
 $\mathbb{P}(|X - \mu| \geq k\sigma)$.
 
+\begin{example}
+    Suppose the click-through rate (CTR) of a website, $X$, possessing a probability 
+    mass function given by
+    \[
+        f(x) = \begin{cases}
+            630 x^4 \, (1-x)^4 & \text{if } 0 < x < 1\\
+            0 & \text{otherwise}
+        \end{cases}.
+    \]
+    What is the exact value of $\mathbb{P}(|X - \mu| \leq 2 \sigma)$. Find the approximate value of $\mathbb{P}(|X - \mu|) \leq 2 \sigma$ using 
+    the Chebyshev's inequality.
+
+    The following integration formula
+    \begin{equation}
+        \fbox{$\displaystyle \int^1_0 x^n \, (1 - x)^m \, \mathrm{d}x = \frac{n! \, m!}{(n+m+1)!}$}
+    \end{equation}
+    will be used in this example. In this formula, $m$ and $n$ represent any two 
+    positive integers.
+\end{example}
+\begin{solution}
+    First, we need to calculate the mean and variance of the above pdf.
+    The average click-through rate is
+    \[
+        \mu = \mathbb{E}[X] = \int^1_0 x\, f(x)\, \mathrm{d}x 
+        = \int^1_0 630 x^5 \, (1-x)^4 \, \mathrm{d}x,
+    \]
+    applying the integration formula. We have
+    \[
+        \mu = 630 \> \frac{5! \, 4!}{(5 + 4 + 1)!} = 630 \times \frac{2\, 880}{3\, 628\, 800} = \frac{1}{2}.
+    \]
+    Similarly, the variance of $X$ can be computed from the integration formula. That is,
+    \begin{align*}
+        \var(X) &= \mathbb{E}(X^2) - (\mathbb{E}X)^2\\
+        &= \int_{0}^{1} x^2 \, f(x) \, \mathrm{d}x - \mu^2\\
+        &= \int^1_0 630x^6 \, (1-x)^4 \, \mathrm{d}x - \left( \frac{1}{2} \right)^2\\
+        &= 630 \, \frac{6! \, 4!}{(6 + 4 + 1)!} - \frac{1}{4}\\
+        &= \frac{1}{44}.
+    \end{align*}
+    Therefore, the standard deviation of $X$ is 
+    \[
+        \sigma = \sqrt{\frac{1}{44}} = 0.15076.
+    \]
+    The exact value of $\mathbb{P}(|X - \mu| \leq 2 \sigma)$ is 
+    \begin{align*}
+        \mathbb{P}(|X - \mu| \leq 2 \sigma) &= 
+        \mathbb{P}\left(|X - 0.5| \leq 2(0.15076) \right)\\
+        &= \mathbb{P}(-0.30152 \leq X - 0.5 \leq 0.30152)\\
+        &= \mathbb{P}(0.19848 \leq X \leq 0.80152)\\
+        &= \int^{0.80152}_{0.19848} 630 x^4 \, (1-x)^4 \, \mathrm{d}x
+    \end{align*}
+    we can evaluate the integral using \textit{incomplete Beta function}, namely
+    \[
+        B(z; x, y) = \int_{0}^{z} t^{x-1} (1-t)^{y-1} \mathrm{d}t.
+    \]
+    So become
+    \begin{align*}
+        \int^{0.80152}_{0.19848} 630 x^4 \, (1-x)^4 \, \mathrm{d}x
+        &= 630 \, [B(0.80152; 5, 5) - B(0.19848; 5, 5)]\\
+        &= \fbox{$0.96208$}.
+    \end{align*}
+    Note that you required a computer software to calculate the incomplete Beta function value.
+
+    Now, if we just use the Chebyshev's theorem, then we get a rough approximation of the 
+    exact value we have. This approximate value is 
+    \[
+        \mathbb{P}(|X - \mu| \leq 2 \sigma) \geq 1 - \frac{1}{2^2} = \fbox{$0.75$}.
+    \]
+    Hence, Chebyshev's theorem tells us that if we do not know the 
+    distribution of $X$, then the probability that the deviation from the mean 
+    is within $2\sigma$ is at least 0.75.
+\end{solution}
 
 \subsection{The Coefficient of Variation}
 \begin{definition}[Coefficient of Variation]
@@ -665,6 +738,80 @@ the data. Imagine if we have two datasets:
 \end{itemize}
 While dataset $B$ has higher standard deviation, but it has a lower $CV$ compared to dataset $A$. This indicating
 $B$ less reliable variation to the mean.
+
+\section{Moment Generating Functions}
+
+In many cases, it is easier to compute various moments of $X$ using the moment generating function.
+
+\begin{definition}[Moment generating functions]
+    Let $X$ be a random variable whose probability mass function is $f_X(x)$. A real 
+    valued function $M_X : \mathbb{R} \to \mathbb{R}$ defined by
+    \begin{equation}
+        M_X(t) = \mathbb{E}[e^{tX}] = \begin{cases}
+            \displaystyle \sum_{x \in R_X} e^{tx} \, f(x) & \text{if } X \text{ is discrete}\\[1em]
+            \displaystyle \int^{\infty}_{-\infty} e^{tx} \, f(x) \, \mathrm{d}x & \text{if } X \text{ is continuous}.\\
+        \end{cases}
+    \end{equation}
+    is called the moment generating function of $X$. Provided that the expected 
+    value exists for all $t \in (-h, h)$ for some $h > 0$.
+\end{definition}
+
+\begin{example}
+    Suppose $X$ have the probability density function
+    \[
+        f_X(x) = \begin{cases}
+            \displaystyle \frac{1}{9} \left( \frac{8}{9}\right)^x & \text{for } x = 0, 1, 2, \ldots, \infty\\
+            0 & \text{otherwise}.
+        \end{cases}
+    \]
+    Find the moment generating function of the random variable.
+\end{example}
+\begin{solution}
+    Notice that in this example $X$ is discrete, so we are using summation for expectations. 
+    Now we compute $\mathbb{E}[e^{tX}]$.
+    \begin{align*}
+        M_X(t) &= \mathbb{E}[e^{tX}]\\
+        &= \sum^{\infty}_{x = 0} e^{tx} \, f_X(x)\\
+        &= \sum^{\infty}_{x = 0} e^{tx} \frac{1}{9} \left( \frac{8}{9}\right)^x\\
+        &= \frac{1}{9} \sum^{\infty}_{x = 0} \left( \frac{8}{9}e^t \right)^x.
+    \end{align*}
+    Evaluate the geometric series and we have
+    \[
+        M_X(t) = \frac{1}{9} \cdot \frac{1}{\displaystyle 1 - \frac{8}{9}e^t} 
+        = \frac{1}{9 - 8e^t}
+        \quad \text{if }\quad  \frac{8}{9} e^t < 1 \iff t < \ln \left( \frac{8}{9}\right).
+    \]
+\end{solution}
+
+\begin{example}
+    If $f(x) = (k + 1)x^2$ for $0 < x < 1$, find the moment generating function.
+\end{example}
+\begin{solution}
+    Since $f$ is a valid density function, thus $\int_{0}^{1} f(x) \mathrm{d}x = 1$, it follows that 
+    \[
+        (k+1)\times \frac{1}{3} = 1
+    \]
+    so that $k = 2$ and now $f(x) = 3x^2$ for $0 < x < 1$. Then the moment generating function is 
+    \begin{align*}
+        M_X(t) = \int_{0}^{1} e^{tx}(3x^2) \> \mathrm{d}x
+        &= \int_{0}^{1} 3x^2 \> \mathrm{d}\bigg( \frac{e^{tx}}{t}\bigg)\\
+        &= \frac{3x^2e^{tx}}{t} \bigg \vert^{x= 1}_{x=0} - \int_{0}^{1} \frac{6xe^{tx}}{t} \> \mathrm{d}x\\
+        &= \frac{3e^{t}}{t} - \left[ \frac{6xe^{tx}}{t^2} \bigg \vert^{x=1}_{x=0} - \int_{0}^{1} \frac{6xe^{tx}}{t^2} \> \mathrm{d}x \right]\\
+        &= \frac{3e^{t}}{t} - \frac{6e^{t}}{t^2} + \frac{6(e^t - 1)}{t^3}\\
+        &= \frac{e^t(6 - 6t + 3t^2)}{t^3} - \frac{6}{t^3}.
+    \end{align*}
+\end{solution}
+
+\begin{theorem}
+    Suppose $M_X(t)$ is the moment generating function of the random variable $X$. If 
+    \begin{equation}
+        M_X(t) = a_0 + a_1 t + a_2 t^2 + \cdots + a_n t^n + \cdots
+    \end{equation}
+    is the Taylor series expansion of $M_X(t)$, then 
+    \begin{equation}
+        \mathbb{E}[X^n] = (n!)\, a_n \quad \forall n \in \mathbb{N}.
+    \end{equation}
+\end{theorem}
 
 \section{Discrete Random Variables}
 
@@ -861,6 +1008,27 @@ is the class of continuous random variables.
     \end{align*}
     which is what we expected.
 \end{proof}
+
+\begin{example}
+    A car and a bus arrive at a railroad crossing at times independently 
+    and uniformly distributed between 7:15 and 7:30 a.m. A train arrives at the 
+    crossing at 7:20 a.m and halts traffic at the crossing for five minutes.
+
+    Caluclate the probability that the waiting time of the car or the bus at the crossing 
+    exceeds three minutes.
+\end{example}
+\begin{solution}
+    To be delayed over three minutes, either the car or the bus should arrive between 
+    7:20 and 7:22 a.m. The probability for each is $2/15$.
+
+    The probability of at least one being delayed is
+    \begin{align*}
+        \mathbb{P}[\text{Car or bus delayed}] &= \mathbb{P}[\text{Car delayed}] + 
+        \mathbb{P}[\text{Bus delayed}] - \mathbb{P}[\text{Car delayed} \cap \text{Bus delayed}]\\
+        &= \frac{2}{15} + \frac{2}{15} - \frac{2}{15} \times \frac{2}{15}\\
+        &= \frac{1}{4}.
+    \end{align*}
+\end{solution}
 
 \subsection{Exponential Distribution}
 

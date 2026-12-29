@@ -297,7 +297,7 @@ very useful sampling distributions.
 
 \section{Snedecor's $F$-distribution}
 
-TheF-distribution was named in honor of Sir Ronald Fisher by George
+The $F$-distribution was named in honor of Sir Ronald Fisher by George
 Snedecor. F-distribution arises as the distribution of a ratio of variances.
 Like, the other two distributions this distribution also tends to normal 
 distribution as $\nu_1$ and $\nu_2$ become very large. The
@@ -366,7 +366,37 @@ and the variance is
     \end{align*}
 \end{solution}
 
-\subsection{Sampling from a Bivariate Normal Population}
+\section{Sampling distribution from Univariate Normal Population}
+
+Suppose $X_1, X_2, \ldots, X_n$ be a random sample drawn from a normal population 
+with mean $\mu$ and unknown variance $\sigma^2$. 
+Let
+\begin{equation}
+    Z_i \sim \frac{X_i - \mu}{\sigma}, \quad \forall i = 1, 2, \ldots, n.
+\end{equation}
+As $X_i \sim^{iid} N(\mu, \sigma^2)$, and $Z_i \sim^{iid} N(0,1)$. The joint pdf of $\mathcal{Z} = (Z_1, Z_2, \ldots, Z_n)$ is
+\begin{equation}
+    \mathcal{Z} \sim f(z_1, z_2, \ldots z_n) = \left(\frac{1}{\sqrt{2\pi}} \right)^n \, \exp \left\{ 
+        -\frac{1}{n}\sum_{i=1}^{n} z^2_i
+    \right\}
+\end{equation}
+for all $z_i \in \mathbb{R}$. Now consider the following orthogonal transformation from 
+$(Z_1, Z_2, \ldots, Z_n)$ to $(Y_1, Y_2, \ldots, Y_n)$ such that
+\begin{equation}
+    \underset{\sim}{y} = \mathbf{A} \underset{\sim}{x},
+\end{equation}
+where
+\begin{equation}
+    \mathbf{A} = \begin{bmatrix}
+        \frac{1}{\sqrt{n}} & \frac{1}{\sqrt{n}} & \cdots & \frac{1}{\sqrt{n}}\\
+        a_{21} & a_{22} & \cdots & a_{2n}\\
+        \vdots & \vdots & & \vdots\\
+        a_{n1} & a_{n2} & \cdots & a_{nn}\\
+    \end{bmatrix} \quad \text{ is orthogonal.}
+\end{equation}
+Note that $\underset{\sim}{y}'\underset{\sim}{y} = \underset{\sim}{z}'\underset{\sim}{z}$, and
+
+\section{Sampling from a Bivariate Normal Population}
 
 Let $\mathcal{D} = \{ (X_i, Y_i) \> | \> i = 1, \ldots n\}$ be a paired 
     sample of size $n$ that draw from a bivariate normal distribution
