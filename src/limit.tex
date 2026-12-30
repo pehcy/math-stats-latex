@@ -55,8 +55,8 @@ continuity points of $F(x)$. Symbolically, we denote this as $X_n \xrightarrow[]
     and taking limit for $n \to +\infty$ we have 
     \begin{align*}
         \Lim{n \to \infty} \left( 1 - \left( 1- \frac{\lambda}{n} \right)^{\lfloor ny \rfloor } \right) 
-        &= 1 - \Lim{n \to \infty} \left( 1 + \frac{1}{\left(-\mfrac{n}{\lambda} \right)} \right)^{-n(-y)}\\
-        &= 1 - \Lim{n \to \infty} \left( 1 + \frac{1}{\left(-\mfrac{n}{\lambda}\right)} \right)^{-\mfrac{n}{\lambda}(-\lambda y)}\\
+        &= 1 - \Lim{n \to \infty} \left( 1 + \frac{1}{\left(-\frac{n}{\lambda} \right)} \right)^{-n(-y)}\\
+        &= 1 - \Lim{n \to \infty} \left( 1 + \frac{1}{\left(-\frac{n}{\lambda}\right)} \right)^{-\frac{n}{\lambda}(-\lambda y)}\\
         &= 1 - e^{-\lambda y}
     \end{align*}
     which is the cdf of exponential distribution with parameter $\lambda$.
@@ -95,7 +95,7 @@ continuity points of $F(x)$. Symbolically, we denote this as $X_n \xrightarrow[]
 
 \begin{definition}[Converges in probability]
     Let $\{X_n\}_{n \geq 1}$ be a sequence of random variable defined on some probability space 
-    $(\Omega, \mathscr{F}, P)$, and let $X$ be a random variable. We say that the sequence
+    $(\Omega, F, P)$, and let $X$ be a random variable. We say that the sequence
     $X_n$ \textbf{converges in probability} to $X$ if for all $\epsilon > 0$, we have 
     \begin{equation}
         \mathbb{P} \left\{ |X_n - X| > \epsilon \right\} \to 0 \quad \text{as } n \to \infty.
@@ -258,7 +258,7 @@ continuity points of $F(x)$. Symbolically, we denote this as $X_n \xrightarrow[]
     \begin{itemize}
         \item[$\bullet$] $aX_n + bY_n \xrightarrow[]{p} ac + bd$.
         \item[$\bullet$] $X_n Y_n \xrightarrow[]{p} cd$.
-        \item[$\bullet$] $\mfrac{1}{X_n} \xrightarrow[]{p} \mfrac{1}{c}$ for all $c \neq 0$.
+        \item[$\bullet$] $\frac{1}{X_n} \xrightarrow[]{p} \frac{1}{c}$ for all $c \neq 0$.
     \end{itemize}
 \end{theorem}
 
@@ -278,7 +278,7 @@ continuity points of $F(x)$. Symbolically, we denote this as $X_n \xrightarrow[]
         &\mathbb{P}[|aX_n + bY_n - (ac + bd)| > \epsilon] \\
         &\leq \mathbb{P}[|a||X_n - c| + |b||Y_n - d| > \epsilon] \\
         &\leq \mathbb{P}[|a||X_n - c| > \epsilon/2] + \mathbb{P}[|b||Y_n - d| > \epsilon/2] \\
-        &= \mathbb{P}[|X_n - c| > \mfrac{\epsilon}{2a}] + \mathbb{P}[|Y_n - d| > \mfrac{\epsilon}{2b}], \quad \forall a, b > 0
+        &= \mathbb{P}[|X_n - c| > \frac{\epsilon}{2a}] + \mathbb{P}[|Y_n - d| > \frac{\epsilon}{2b}], \quad \forall a, b > 0
     \end{align*}
     
     Since $X_n \xrightarrow{p} c$ and $Y_n \xrightarrow{p} d$, both terms on the right approach 0 as $n \to \infty$.
@@ -610,7 +610,7 @@ a sequence of constants $\{A_n \}$ and $\{B_n \}$ such that $B_n \to \infty$ as 
     By Markov's inequality that 
     \[
         \mathbb{P} \left[ \frac{1}{n}|\ols{X}_n - n\mu| \geq n^{-\gamma}\right] 
-        \leq \frac{\mathbb{E}[(\mfrac{\ols{X}_n}{n} - \mu)^4]}{n^{-4\gamma}} = Kn^{-2+4\gamma}.
+        \leq \frac{\mathbb{E}[(\frac{\ols{X}_n}{n} - \mu)^4]}{n^{-4\gamma}} = Kn^{-2+4\gamma}.
     \]
     Define for all $\gamma \in \left(0, \frac{1}{4}\right)$, and let 
     \[
@@ -642,7 +642,7 @@ or $\ols{X}_n$ converges to normal distribution.
 \begin{theorem}[Central Limit Theorem]
     Let $\{X_n\}_{n \geq 1}$ be a sequence of i.i.d random variable whose moment generating function 
     exist in a neighborhood of 0. Let $\mathbb{E}[X_i] = \mu$ and $Var[X_i] = \sigma^2 > 0$. Define
-    $\ols{X} = \mfrac{1}{n} \sum^n_{i=1} X_i$. Then 
+    $\ols{X} = \frac{1}{n} \sum^n_{i=1} X_i$. Then 
     \begin{equation}
         Z = \frac{\sqrt{n} (\ols{X}_i - \mu)}{\sigma} \xrightarrow[]{\mathcal{D}} \mathcal{N}(0,1)
     \end{equation}
@@ -724,7 +724,7 @@ or $\ols{X}_n$ converges to normal distribution.
         &\Rightarrow f(x) = f(0) + xf'(0) + x [f'(\theta x) - f'(0)].
     \end{align*}
     If $f'(x)$ is continuous at $x=0$, then $f'(\theta x) - f'(0) = \mathcal{O}(x)$ as $x \to 0$. Now let 
-    $f(x) = \ln (1 + x)$. Taking derivative we have $f'(x) = \mfrac{1}{1+x}$, which is continuous at $x=0$. From here we have
+    $f(x) = \ln (1 + x)$. Taking derivative we have $f'(x) = \frac{1}{1+x}$, which is continuous at $x=0$. From here we have
     \[
         \ln (1 + x) = \ln 1 + x + \mathcal{O}(x) \implies \ln (1 + x) = x + \mathcal{O}(x).
     \]
@@ -784,7 +784,7 @@ or $\ols{X}_n$ converges to normal distribution.
 \subsubsection*{Alternative proof}
 \begin{proof}
     Since each $X_k$'s are identically independent Bernoulli random variable with mean $\mathbb{E}X_k = p$ and 
-    $Var(X_k) = pq \leq \mfrac{1}{4} < \infty$. By Lindeberg-L\'evy CLT theorem,
+    $Var(X_k) = pq \leq \frac{1}{4} < \infty$. By Lindeberg-L\'evy CLT theorem,
     \begin{equation}
         \frac{\sqrt{n} (\ols{X}_n - p)}{\sqrt{pq}} \xrightarrow[]{\mathcal{D}} X \sim N(0,1).
     \end{equation}

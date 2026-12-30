@@ -192,7 +192,7 @@ individual observations}.
     \begin{align*}
         \max L(\mu, \sigma^2 | Y) &= \left( \frac{1}{ \sqrt{2\widehat{\sigma^2_{H_0}}}} \right)^{nm} \exp \left[ - \left(\frac{2}{nm} \CS{T} \right)^{-1} \sum^{m}_{i=1} \sum^n_{j=1} (Y_{ij} - \ols{Y}_{\bullet \bullet})^2\right]\\
         &= \left( \frac{1}{ \sqrt{2\widehat{\sigma^2_{H_0}}}} \right)^{nm} \exp \left[ - \frac{nm}{2 \, \CS{T}} \CS{T} \right]\\
-        &=  \left( \frac{1}{ \sqrt{2\widehat{\sigma^2_{H_0}}}} \right)^{nm} e^{-\mfrac{nm}{2}}  \label{eq:an1.1} \tag{{\color{cyan} $\clubsuit $}}
+        &=  \left( \frac{1}{ \sqrt{2\widehat{\sigma^2_{H_0}}}} \right)^{nm} e^{-\frac{nm}{2}}  \label{eq:an1.1} \tag{{\color{cyan} $\clubsuit $}}
     \end{align*}
 
     When no restrictions imposed, we obtain the maximum of the likelihood function from\\ \cref{lem:an01} as
@@ -207,7 +207,7 @@ individual observations}.
     \begin{align*}
         \max L(\mu_1, \mu_2, \ldots, \mu_m, \sigma^2 | Y) &= \left( \frac{1}{ \sqrt{2\widehat{\sigma^2}}} \right)^{nm} \exp \left[ - \left(\frac{2}{nm} \CS{W} \right)^{-1} \sum^{m}_{i=1} \sum^n_{j=1} (Y_{ij} - \ols{Y}_{i \bullet})^2\right]\\
         &= \left( \frac{1}{ \sqrt{2\widehat{\sigma^2}}} \right)^{nm} \exp \left[ - \frac{nm}{2 \, \CS{W}} \CS{W} \right]\\
-        &=  \left( \frac{1}{ \sqrt{2\widehat{\sigma^2}}} \right)^{nm} e^{-\mfrac{nm}{2}}.
+        &=  \left( \frac{1}{ \sqrt{2\widehat{\sigma^2}}} \right)^{nm} e^{-\frac{nm}{2}}.
     \end{align*}
 
     Next, we are going to find the likelihood ratio statistic $\Lambda$ for testing the null hypothesis $H_0$. 
@@ -217,19 +217,19 @@ individual observations}.
     \]
     Using \eqref{eq:an1.1} divide \eqref{eq:an1.2}, we have 
     \[
-        \Lambda = \left( \frac{\widehat{\sigma^2} }{\widehat{\sigma^2_{H_0}}} \right)^{\mfrac{nm}{2}}.
+        \Lambda = \left( \frac{\widehat{\sigma^2} }{\widehat{\sigma^2_{H_0}}} \right)^{\frac{nm}{2}}.
     \]
     Recall that the likelihood ratio test to reject the null hypothesis is 
     \[
-        \Lambda < k_0 \implies \left( \frac{\widehat{\sigma^2} }{\widehat{\sigma^2_{H_0}}} \right)^{\mfrac{nm}{2}} < k_0 
-        \implies \frac{\widehat{\sigma^2_{H_0}}}{ \widehat{\sigma^2}} > \left( \frac{1}{k_0} \right)^{\mfrac{2}{nm}}
+        \Lambda < k_0 \implies \left( \frac{\widehat{\sigma^2} }{\widehat{\sigma^2_{H_0}}} \right)^{\frac{nm}{2}} < k_0 
+        \implies \frac{\widehat{\sigma^2_{H_0}}}{ \widehat{\sigma^2}} > \left( \frac{1}{k_0} \right)^{\frac{2}{nm}}
     \]
     Applying \cref{lem:an01},
     \[
-        \frac{\CS{W} + \CS{B}}{\CS{W}} > \left( \frac{1}{k_0} \right)^{\mfrac{2}{nm}} \implies 
+        \frac{\CS{W} + \CS{B}}{\CS{W}} > \left( \frac{1}{k_0} \right)^{\frac{2}{nm}} \implies 
         \frac{\CS{B}}{\CS{W}} > k' \label{eq:an1.3} \tag{{\color{gray} $\spadesuit $}}
     \]
-    where $\displaystyle k' := \left( \frac{1}{k_0} \right)^{\mfrac{2}{nm}} - 1$. In order to find the 
+    where $\displaystyle k' := \left( \frac{1}{k_0} \right)^{\frac{2}{nm}} - 1$. In order to find the 
     cutoff point $k'$ in \eqref{eq:an1.3}. We apply \cref{lem:an01}. Thus 
     \[
         \mathcal{F} = \frac{\CS{B} / (m-1)}{\CS{W} / (m(n-1))} > \frac{m(n-1)}{m-1}k'.
@@ -243,8 +243,8 @@ individual observations}.
     \toprule
     Source of Variation & Sums of squares & Degree of freedom & Mean squares & $\mathcal{F}$-statistic \\[0.6em]
     \midrule
-    Treatment & $\CS{B}$ & $m - 1$ & $\MS{B} = \mfrac{\CS{B}}{m-1}$ & $\displaystyle \mathcal{F} = \frac{\MS{B} }{\MS{W} }$ \\[0.6em]
-    Error & $\CS{W}$ & $N - m$ & $\MS{W} = \mfrac{\CS{W}}{N-m}$ & \\
+    Treatment & $\CS{B}$ & $m - 1$ & $\MS{B} = \frac{\CS{B}}{m-1}$ & $\displaystyle \mathcal{F} = \frac{\MS{B} }{\MS{W} }$ \\[0.6em]
+    Error & $\CS{W}$ & $N - m$ & $\MS{W} = \frac{\CS{W}}{N-m}$ & \\
     \hline
     Total & $\CS{T}$ & $N - 1$ & & \\
     \bottomrule

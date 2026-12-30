@@ -35,9 +35,9 @@ One can derives the testing rule using the posterior probability $\pi(H_0 \> | \
     \begin{equation}
         \pi_n(\theta \mid X_1, \ldots, X_n) = \frac{\displaystyle \prod^n_{i=1} f(x_i \mid \theta)\, \pi(\theta) }{\displaystyle \int_{\theta'} \prod^n_{i=1} f(x_i \mid \theta')\, \pi(\theta') \> \mathrm{d}\theta'}
     \end{equation}
-    Setting $\theta := \theta_n + \mfrac{t}{\sqrt{n}}$. The posterior distribution of $t = \sqrt{n}(\theta - \widehat{\theta}_n)$ is 
+    Setting $\theta := \theta_n + \frac{t}{\sqrt{n}}$. The posterior distribution of $t = \sqrt{n}(\theta - \widehat{\theta}_n)$ is 
     \begin{equation}
-        \pi^*_n(t \mid X_1, \ldots, X_n) = \frac{\displaystyle \pi ( \widehat{\theta}_n + \mfrac{t}{\sqrt{n}} ) \, \prod^n_{i=1} f \left(x_i \mid \widehat{\theta}_n + \mfrac{t}{\sqrt{n}} \right)}{\displaystyle \int \prod^n_{i=1} f \left(x_i \mid \widehat{\theta}_n + \mfrac{t'}{\sqrt{n}} \right) \> \pi (\widehat{\theta}_n + \mfrac{t'}{\sqrt{n}}) \> \mathrm{d}t'}
+        \pi^*_n(t \mid X_1, \ldots, X_n) = \frac{\displaystyle \pi ( \widehat{\theta}_n + \frac{t}{\sqrt{n}} ) \, \prod^n_{i=1} f \left(x_i \mid \widehat{\theta}_n + \frac{t}{\sqrt{n}} \right)}{\displaystyle \int \prod^n_{i=1} f \left(x_i \mid \widehat{\theta}_n + \frac{t'}{\sqrt{n}} \right) \> \pi (\widehat{\theta}_n + \frac{t'}{\sqrt{n}}) \> \mathrm{d}t'}
     \end{equation}
     Notice that 
     \[
@@ -45,13 +45,13 @@ One can derives the testing rule using the posterior probability $\pi(H_0 \> | \
     \]
     We continue on evaluating this posterior density
     \begin{align*}
-        \pi^*_n(t \mid \undertilde{X}_n) &= \frac{\displaystyle \pi ( \widehat{\theta}_n + \mfrac{t}{\sqrt{n}} ) \> \left[ \prod^n_{i=1} f \left(x_i + \widehat{\theta}_n + \mfrac{t}{\sqrt{n}} \right) / \prod^n_{i=1} f(x_i \mid \widehat{\theta}_n) \right]}{\displaystyle \int \pi (\widehat{\theta}_n + \mfrac{t'}{\sqrt{n}} ) \prod^n_{i=1} \frac{f\left( x_i + \widehat{\theta}_n + \frac{t'}{\sqrt{n}} \right)}{f(x_i \mid \widehat{\theta}_n )} \> \mathrm{d}t'}\\
-        &= \frac{\displaystyle \pi ( \widehat{\theta}_n + \mfrac{t}{\sqrt{n}} ) \exp \left\{ L_n( \widehat{\theta}_n + \mfrac{t}{\sqrt{n}} ) - \ln \widehat{\theta}_n \right\}}{\displaystyle \int \pi ( \widehat{\theta}_n + \mfrac{t}{\sqrt{n}} ) \exp \left\{ L_n( \widehat{\theta}_n + \mfrac{t}{\sqrt{n}} ) - \ln \widehat{\theta}_n \right\} \mathrm{d}t'}\\
-        &= c^{-1}_n \pi ( \widehat{\theta}_n + \mfrac{t}{\sqrt{n}} )  \exp \left\{ L_n( \widehat{\theta}_n + \mfrac{t}{\sqrt{n}} ) - \ln \widehat{\theta}_n \right\}.
+        \pi^*_n(t \mid \undertilde{X}_n) &= \frac{\displaystyle \pi ( \widehat{\theta}_n + \frac{t}{\sqrt{n}} ) \> \left[ \prod^n_{i=1} f \left(x_i + \widehat{\theta}_n + \frac{t}{\sqrt{n}} \right) / \prod^n_{i=1} f(x_i \mid \widehat{\theta}_n) \right]}{\displaystyle \int \pi (\widehat{\theta}_n + \frac{t'}{\sqrt{n}} ) \prod^n_{i=1} \frac{f\left( x_i + \widehat{\theta}_n + \frac{t'}{\sqrt{n}} \right)}{f(x_i \mid \widehat{\theta}_n )} \> \mathrm{d}t'}\\
+        &= \frac{\displaystyle \pi ( \widehat{\theta}_n + \frac{t}{\sqrt{n}} ) \exp \left\{ L_n( \widehat{\theta}_n + \frac{t}{\sqrt{n}} ) - \ln \widehat{\theta}_n \right\}}{\displaystyle \int \pi ( \widehat{\theta}_n + \frac{t}{\sqrt{n}} ) \exp \left\{ L_n( \widehat{\theta}_n + \frac{t}{\sqrt{n}} ) - \ln \widehat{\theta}_n \right\} \mathrm{d}t'}\\
+        &= c^{-1}_n \pi ( \widehat{\theta}_n + \frac{t}{\sqrt{n}} )  \exp \left\{ L_n( \widehat{\theta}_n + \frac{t}{\sqrt{n}} ) - \ln \widehat{\theta}_n \right\}.
     \end{align*}
     We want to show that 
     \[
-        \int_\mathbb{R} \left| c^{-1}_n \pi ( \widehat{\theta}_n + \mfrac{t}{\sqrt{n}} )  \exp \left\{ L_n( \widehat{\theta}_n + \mfrac{t}{\sqrt{n}} ) - \ln \widehat{\theta}_n \right\} 
+        \int_\mathbb{R} \left| c^{-1}_n \pi ( \widehat{\theta}_n + \frac{t}{\sqrt{n}} )  \exp \left\{ L_n( \widehat{\theta}_n + \frac{t}{\sqrt{n}} ) - \ln \widehat{\theta}_n \right\} 
         - \sqrt{\frac{I(\theta_0)}{2\pi}} e^{-\frac{1}{2}t^2 I(\theta_0)}\right| \> \mathrm{d}t 
     \]
 \end{proof}

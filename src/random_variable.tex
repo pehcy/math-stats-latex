@@ -76,7 +76,7 @@ There are several types of random variables: discrete random variables, continuo
         \begin{tabular}{c|c|c|c|c|c}
             $x$ & 0 & 1 & 2 & 3 & 4\\
             \hline
-            $p(x)$ & $\mfrac{5}{210}$ & $\mfrac{50}{210}$ & $\mfrac{100}{210}$ & $\mfrac{50}{210}$ & $\mfrac{5}{210}$
+            $p(x)$ & $\frac{5}{210}$ & $\frac{50}{210}$ & $\frac{100}{210}$ & $\frac{50}{210}$ & $\frac{5}{210}$
         \end{tabular}
     \end{center}
 \end{solution}
@@ -413,7 +413,7 @@ point and the cdf immediately below the point.
     Let $X$ be a random variable with probability density function
     \[
         f_X(x) = \begin{cases}
-            2 - 4|x| & \text{if } \mfrac{1}{2} < x < -\mfrac{1}{2}\\
+            2 - 4|x| & \text{if } \frac{1}{2} < x < -\frac{1}{2}\\
             0 & \text{otherwise}.
         \end{cases}
     \]
@@ -424,7 +424,7 @@ point and the cdf immediately below the point.
 \end{example}
 \begin{solution}
     \begin{enumerate}
-        \item Since the density function $f(x)$ is odd in $\left( -\mfrac{1}{2}, \mfrac{1}{2} \right)$, we have 
+        \item Since the density function $f(x)$ is odd in $\left( -\frac{1}{2}, \frac{1}{2} \right)$, we have 
             $\mathbb{E}[X] = 0$. Therefore
             \begin{align*}
                 Var[X] = \mathbb{E}[X^2] - 0 &= \int_{-1/2}^{0} x^2(2 + 4x)\> \mathrm{d}x +
@@ -435,16 +435,16 @@ point and the cdf immediately below the point.
         \item The cumulative function is
         \begin{align*}
             F(x) &= \begin{cases}
-                0 & \text{if } x < -\mfrac{1}{2}\\
-                \int_{-1/2}^{x} (2+4t)\> \mathrm{d}t & \text{if } -\mfrac{1}{2} \leq x \leq 0\\
-                \int_{-1/2}^{0} (2+4t)\> \mathrm{d}t + \int_{0}^{x} (2-4t)\> \mathrm{d}t & \text{if } 0 \leq x \leq \mfrac{1}{2}\\
-                1 & \text{if } x > \mfrac{1}{2}\\
+                0 & \text{if } x < -\frac{1}{2}\\
+                \int_{-1/2}^{x} (2+4t)\> \mathrm{d}t & \text{if } -\frac{1}{2} \leq x \leq 0\\
+                \int_{-1/2}^{0} (2+4t)\> \mathrm{d}t + \int_{0}^{x} (2-4t)\> \mathrm{d}t & \text{if } 0 \leq x \leq \frac{1}{2}\\
+                1 & \text{if } x > \frac{1}{2}\\
             \end{cases}\\
             &= \begin{cases}
-                0 & \text{if } x < -\mfrac{1}{2}\\
-                2x^2 + 2x + \mfrac{1}{2} & \text{if } -\mfrac{1}{2} \leq x \leq 0\\
-                -2x^2 + 2x + \mfrac{1}{2} & \text{if } 0 \leq x \leq \mfrac{1}{2}\\
-                1 & \text{if } x > \mfrac{1}{2}\\
+                0 & \text{if } x < -\frac{1}{2}\\
+                2x^2 + 2x + \frac{1}{2} & \text{if } -\frac{1}{2} \leq x \leq 0\\
+                -2x^2 + 2x + \frac{1}{2} & \text{if } 0 \leq x \leq \frac{1}{2}\\
+                1 & \text{if } x > \frac{1}{2}\\
             \end{cases}
         \end{align*}
     \end{enumerate}
@@ -802,16 +802,94 @@ In many cases, it is easier to compute various moments of $X$ using the moment g
     \end{align*}
 \end{solution}
 
+\begin{example}
+    The total time from arrival to completion of service at a bank counter, $X$, has a 
+    probability mass function
+    \[
+        f_X(x) = \begin{cases}
+            \theta e^{-\theta x} & \text{for } x > 0\\
+            0 & \text{otherwise}.
+        \end{cases}
+    \]
+    Where $\theta > 0$. Find $M_X(-6\theta)$.
+\end{example}
+\begin{solution}
+    If $M_X(t)$ is the moment generating function of $X$, then 
+    \begin{align*}
+        M_X(t) &= \mathbb{E}(e^{tX})\\
+        &= \int^\infty_0 \theta e^{tx} e^{-\theta x} \, \mathrm{d}x\\
+        &= \theta \int^{\infty}_0 e^{-(\theta - t)x} \, \mathrm{d}x\\
+        &= \frac{\theta}{\theta - t} \left[ - e^{-(\theta - t)x}\right]^\infty_0\\
+        &= \frac{\theta}{\theta - t} & \text{if } \quad \theta > t.
+    \end{align*}
+    Hence,
+    \[
+        M_X(-6\theta) = \frac{\theta}{\theta - (-6\theta)} = \frac{\theta}{7\theta} = \frac{1}{7}.
+    \]
+\end{solution}
+
 \begin{theorem}
     Suppose $M_X(t)$ is the moment generating function of the random variable $X$. If 
     \begin{equation}
-        M_X(t) = a_0 + a_1 t + a_2 t^2 + \cdots + a_n t^n + \cdots
+        M_X(t) = a_0 + a_1 t + a_2 t^2 + \cdots + a_n t^n + \cdots \label{eq:r1.3} \tag{{\color{cyan!50!white} $\clubsuit $}}
     \end{equation}
     is the Taylor series expansion of $M_X(t)$, then 
     \begin{equation}
         \mathbb{E}[X^n] = (n!)\, a_n \quad \forall n \in \mathbb{N}.
     \end{equation}
 \end{theorem}
+\begin{proof}
+    Let $M_X(t)$ be the moment generating function of the random variable 
+    $X$. The Taylor series expansion of $M_X(t)$ is given by
+    \begin{equation}
+        M_X(t) = M_X(0) + \frac{M_X'(0)}{1!} t + \frac{M_X''(0)}{2!} t^2 + 
+        \frac{M_X'''(0)}{3!} t^3 + \cdots + \frac{M_X^{(n)}(0)}{n!} t^n + \cdots
+    \end{equation}
+    Since $\mathbb{E}[X^n] = M^{(n)}_X(0)$ for $n \geq 1$ and that $M_X(0) = 1$, we have 
+     \begin{equation}
+        M_X(t) = 1 + \frac{\mathbb{E}(X)}{1!} t + \frac{\mathbb{E}(X^2)}{2!} t^2 + 
+        \frac{\mathbb{E}(X^3)}{3!} t^3 + \cdots + \frac{\mathbb{E}(X^n)}{n!} t^n + \cdots \label{eq:r1.31} \tag{{\color{red} $\heartsuit  $}}
+    \end{equation}
+    From equation \eqref{eq:r1.3} and \eqref{eq:r1.31}, equating the coefficients of the like powers of $t$, we obtain
+    \[
+        a_n = \frac{\mathbb{E}(X^n)}{n!}
+    \]
+    which can be write as
+    \[
+        \mathbb{E}(X^n) = (n!) \, a_n .
+    \]
+    This proves the theorem.
+\end{proof}
+
+\begin{example}
+    What is the $2019^\text{th}$ moment of $X$ about the origin, if the moment generating function of $X$ is
+    \[
+        M_X(t) = \frac{1}{1+t} \quad t \neq 1?
+    \]
+\end{example}
+\begin{solution}
+    To get a power series expansion, arrange the divisor in ascending powers of $t$ as $1+t$, then 
+    using long division
+    $$
+    \begin{array}{rl}
+        &\underline{\phantom{)} 1 - t + t^2 - t^3 + \cdots}\\
+        1+t & \smash{)}1 \\[0.6em]
+        &\underline{\phantom{)} 1+t}\\[0.6em]
+        &\phantom{1+}-t\\[0.6em]
+        &\phantom{1....}\underline{-t-t^2}\\[0.6em]
+        &\phantom{1+++..}t^2\\[0.6em]
+        &\phantom{1+++..}\underline{t^2 + t^3}\\[0.6em]
+        &\phantom{1+t+t+t}-t^3\\[0.6em]
+        &\phantom{1+t+t+t,}\underline{-t^3-t^4}\\[0.6em]
+        &\phantom{1+t+t+t+t+t}t^4\\[0.6em]
+        &\phantom{1+t+t+t+t+t+t}\ddots \\[0.6em]
+    \end{array}$$
+    By induction, we can see that $a_n = (-1)^n$ for $n=0,1,2, \ldots$, and from this 
+    we obtain $a_{2019} = -1$. By theorem,
+    \[
+        \mathbb{E}(X^{2019}) = (2019!)\, a_{2019} = -2019!.
+    \]
+\end{solution}
 
 \section{Discrete Random Variables}
 
@@ -864,9 +942,9 @@ A geometric random variable models the number of successive independent
 \begin{solution}
     \begin{enumerate}
         \item A sum of 11 occurs when the pair of dice show either $(5,6)$ or $(6, 5)$ so that the 
-            required probability is $\mfrac{2}{36} = \mfrac{1}{18}$.
+            required probability is $\frac{2}{36} = \frac{1}{18}$.
         \item Let $X$ be the number of rolls on which the first sum of 11 happened. Then 
-            $X$ is a geometric random variable with probability $p = \mfrac{1}{18}$. Thus
+            $X$ is a geometric random variable with probability $p = \frac{1}{18}$. Thus
             \[
                 \mathbb{P}[X = 8] = \frac{1}{18} \left( 1 - \frac{1}{18} \right)^7 = 0.0372.
             \]
@@ -904,7 +982,7 @@ a player achieves a fixed number of successes.
 \begin{solution}
     Let $X$ denote the number of tosses until the $5$-th head is observed. 
     Then $X$ is a negative binomial random variable with parameters $r = 5$ 
-    and $p = \mfrac{1}{2}$. Thus
+    and $p = \frac{1}{2}$. Thus
     \begin{align*}
         \mathbb{P}[\text{5-th head on 10-th toss}] &= \mathbb{P}[X = 10]\\
         &= { 10 - 1 \choose 5 - 1} \left( \frac{1}{2} \right)^5 \left( 1 - \frac{1}{2} \right)^{10-5}\\
@@ -960,7 +1038,7 @@ is the class of continuous random variables.
     If $a < b$, a random variable $X$ is said to have a continuous uniform distribution if 
     \begin{equation}
         f_X(x) = \begin{cases}
-            \mfrac{1}{b - a}, & \text{if } a \leq x \leq b\\
+        \frac{1}{b - a}, & \text{if } a \leq x \leq b\\
             0 & \text{elsewhere}.
         \end{cases}
     \end{equation}
@@ -1149,17 +1227,17 @@ Some random variables can yield distributions of data are skewed right and is no
     Using the moment generating function approach to find mean and variance,
     \begin{align*}
         M_X(t) &= \int_{0}^{\infty} e^{tx}\, \frac{x^{\alpha - 1}\, e^{-x/\beta}}{\beta^\alpha\, \Gamma(\alpha)}\> dx \\[0.5em]
-        &= \frac{1}{\beta^\alpha} \int_{0}^{\infty} \frac{x^{\alpha - 1}\, e^{-x \left( \mfrac{1}{\beta}-t \right)} }{\Gamma(\alpha)} \> dx \\[0.5em]
-        &= \frac{1}{\beta^\alpha} \int_{0}^{\infty} \frac{x^{\alpha - 1}\, e^{-x / \left( \mfrac{\beta}{1 - \beta t } \right)} }{\Gamma(\alpha)} \> dx \\[0.5em]
-        &= \frac{\left( \mfrac{\beta}{1 - \beta t } \right)^\alpha}{\beta^\alpha} \int_{0}^{\infty} \frac{x^{\alpha - 1}\, e^{-x/ \left( \mfrac{\beta}{1 - \beta t } \right)} }{\Gamma(\alpha) \left( \mfrac{\beta}{1 - \beta t } \right)^\alpha } \> dx \\[0.5em]
+        &= \frac{1}{\beta^\alpha} \int_{0}^{\infty} \frac{x^{\alpha - 1}\, e^{-x \left( \frac{1}{\beta}-t \right)} }{\Gamma(\alpha)} \> dx \\[0.5em]
+        &= \frac{1}{\beta^\alpha} \int_{0}^{\infty} \frac{x^{\alpha - 1}\, e^{-x / \left( \frac{\beta}{1 - \beta t } \right)} }{\Gamma(\alpha)} \> dx \\[0.5em]
+        &= \frac{\left( \frac{\beta}{1 - \beta t } \right)^\alpha}{\beta^\alpha} \int_{0}^{\infty} \frac{x^{\alpha - 1}\, e^{-x/ \left( \frac{\beta}{1 - \beta t } \right)} }{\Gamma(\alpha) \left( \frac{\beta}{1 - \beta t } \right)^\alpha } \> dx \\[0.5em]
     \end{align*}
     Now observe that 
     \[
-        \int_{0}^{\infty} \frac{x^{\alpha - 1}\, e^{-x/ \left( \mfrac{\beta}{1 - \beta t } \right)} }{\Gamma(\alpha) \left( \mfrac{\beta}{1 - \beta t } \right)^\alpha } \> dx = 1
+        \int_{0}^{\infty} \frac{x^{\alpha - 1}\, e^{-x/ \left( \frac{\beta}{1 - \beta t } \right)} }{\Gamma(\alpha) \left( \frac{\beta}{1 - \beta t } \right)^\alpha } \> dx = 1
     \]
     as integrating $x$ along the entire curve will give us 1. Thus, 
     \begin{equation}
-        M_X(t) = \frac{\left( \mfrac{\beta}{1 - \beta t } \right)^\alpha}{\beta^\alpha} \times 1  = \frac{1}{(1 - \beta t )^\alpha}.
+        M_X(t) = \frac{\left( \frac{\beta}{1 - \beta t } \right)^\alpha}{\beta^\alpha} \times 1  = \frac{1}{(1 - \beta t )^\alpha}.
     \end{equation}
 
     That is to say, recall that the $k$-th derivative of $M_X(t)$ with respect to $t$ as at $t = 0$, is the 

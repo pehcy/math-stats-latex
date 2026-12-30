@@ -35,7 +35,7 @@ to measure the relative efficiency of these two unbiased estimators.
 \begin{solution}
     Because each $Y_i \sim U(0, \theta)$, we have
     \[
-        \mu = \mathbb{E}[Y_i] = \mfrac{\theta}{2}, \quad \sigma^2 = Var(Y_i) = \frac{\theta^2}{12}.
+        \mu = \mathbb{E}[Y_i] = \frac{\theta}{2}, \quad \sigma^2 = Var(Y_i) = \frac{\theta^2}{12}.
     \]
     Therefore,
     \[
@@ -127,7 +127,7 @@ to measure the relative efficiency of these two unbiased estimators.
         = \frac{1}{n-1} \left( \sum_{i=1}^n X^2_i - n \ols{X}_n^2 \right)
         = \frac{n}{n-1} \left( \frac{1}{n} \sum_{i=1}^n X^2_i - \ols{X}_n^2 \right).
     \]
-    The statistic $\mfrac{1}{n} \sum_{i=1}^n X^2_i$ is the average of $n$ independent 
+    The statistic $\frac{1}{n} \sum_{i=1}^n X^2_i$ is the average of $n$ independent 
     and identically distributed random variables $X^2_1, X^2_2, \ldots, X^2_n$ with 
     $\mathbb{E} [X^2_i] = \mu'_2$ and $V(X^2_i) = \mu'_4 - (\mu'_2)^2$. 
 
@@ -140,7 +140,7 @@ to measure the relative efficiency of these two unbiased estimators.
     \[
         \frac{1}{n} \sum_{i=1}^n X^2_i - \ols{X}_n^2 \xrightarrow[]{p} \sigma^2.
     \]
-    Note that $\mfrac{n}{n-1} \to 1$ when $n$ goes to infinity. We can conclude that 
+    Note that $\frac{n}{n-1} \to 1$ when $n$ goes to infinity. We can conclude that 
     \[
         \widehat{\sigma}^2_n \xrightarrow[]{p} (1)\sigma^2 = \sigma^2, \quad \text{as } n \to \infty.
     \]
@@ -527,8 +527,8 @@ where $I(\theta) := \text{Cov}_\theta[\nabla_\theta \log f(X \mid \theta)]$ is t
 \end{proof}
 
 What this saying is, for any unbiased estimator $\widehat{\theta}$ of $\theta$, its variance 
-(MSE) is at least $\mfrac{1}{I(\theta)}$. If we achieve this lower bound, meaning that our 
-variance is exactly equal to $\mfrac{1}{I(\theta)}$, then we have found the best possible 
+(MSE) is at least $\frac{1}{I(\theta)}$. If we achieve this lower bound, meaning that our 
+variance is exactly equal to $\frac{1}{I(\theta)}$, then we have found the best possible 
 unbiased estimator for $\theta$. That is, we have found the \textbf{minimum variance unbiased estimator (MVUE)} for $\theta$.
 
 \begin{example}
@@ -702,7 +702,7 @@ $g$ are replaced with the gradient of g (a vector of all partial derivatives).
 \end{theorem}
 
 \begin{example}
-    Given $g(s,t) = \mfrac{s}{t}$, $h(s,t) = \ln s$ and 
+    Given $g(s,t) = \frac{s}{t}$, $h(s,t) = \ln s$ and 
     $\widehat{\theta}_1$ and $\widehat{\theta}_2$ are unbiased estimators of $\theta_1$ and $\theta_2$. Based 
     on a particular sample, the maximum likelihood estimates of $\theta_1$ and $\theta_2$ are $\widehat{\theta}_1 = 3.2$ and $\widehat{\theta}_2 = 11.8$, 
     and the log-likelihood is $\ell(\theta_1, \theta_2) = -2\theta_1^2 \theta_2 - \theta_2^3$.
@@ -768,23 +768,23 @@ $g$ are replaced with the gradient of g (a vector of all partial derivatives).
             g_s(\widehat{\theta}_1, \widehat{\theta}_2) &
             g_t(\widehat{\theta}_1, \widehat{\theta}_2)
         \end{bmatrix} = \begin{bmatrix}
-            \mfrac{1}{11.8} &
-            -\mfrac{3.2}{11.8^2}
+        \frac{1}{11.8} &
+            -\frac{3.2}{11.8^2}
         \end{bmatrix}$.
         the approximate variance of $g(\widehat{\theta}_1, \widehat{\theta}_2)$ is
         \begin{align*}
             Var(g(\widehat{\theta}_1, \widehat{\theta}_2)) &\approx \mathbf{w} \widehat{\Sigma} \mathbf{w}^T \\
             &= \begin{bmatrix}
-                \mfrac{1}{11.8} &
-                -\mfrac{3.2}{11.8^2}
+            \frac{1}{11.8} &
+                -\frac{3.2}{11.8^2}
             \end{bmatrix}
             \begin{bmatrix}
                 0.0222787 & -0.00402779 \\
                 -0.00402779 & 0.0148525
             \end{bmatrix}
             \begin{bmatrix}
-                \mfrac{1}{11.8} \\[0.6em]
-                -\mfrac{3.2}{11.8^2}
+            \frac{1}{11.8} \\[0.6em]
+                -\frac{3.2}{11.8^2}
             \end{bmatrix}\\[0.6em]
             &= 0.000208785.
         \end{align*}
@@ -800,27 +800,27 @@ $g$ are replaced with the gradient of g (a vector of all partial derivatives).
         \begin{align*}
             \cov(h(\widehat{\theta}_1, \widehat{\theta}_2), g(\widehat{\theta}_1, \widehat{\theta}_2)) &=
             \begin{bmatrix}
-                \mfrac{1}{\widehat{\theta}_1} &
-                -\mfrac{\widehat{\theta}_1}{\widehat{\theta}_2^2}
+            \frac{1}{\widehat{\theta}_1} &
+                -\frac{\widehat{\theta}_1}{\widehat{\theta}_2^2}
             \end{bmatrix}
             \begin{bmatrix}
                 0.0222787 & -0.00402779 \\
                 -0.00402779 & 0.0148525
             \end{bmatrix}
             \begin{bmatrix}
-                \mfrac{1}{\widehat{\theta}_1} \\[0.6em]
+            \frac{1}{\widehat{\theta}_1} \\[0.6em]
                 0
             \end{bmatrix}\\[0.6em]
             &= \begin{bmatrix}
-                \mfrac{1}{11.8} &
-                -\mfrac{3.2}{11.8^2}
+            \frac{1}{11.8} &
+                -\frac{3.2}{11.8^2}
             \end{bmatrix}
             \begin{bmatrix}
                 0.0222787 & -0.00402779 \\
                 -0.00402779 & 0.0148525
             \end{bmatrix}
             \begin{bmatrix}
-                \mfrac{1}{3.2} \\[0.6em]
+            \frac{1}{3.2} \\[0.6em]
                 0
             \end{bmatrix}\\[0.6em]
             &= 6.2 \times 10^{-3}
@@ -858,7 +858,7 @@ $g$ are replaced with the gradient of g (a vector of all partial derivatives).
         \[
             -\frac{1}{n} \sum_{i=1}^{n} \ln(X_i) 
         \]
-        is a uniform minimum variance unbiased estimator of $\mfrac{1}{\theta}$.
+        is a uniform minimum variance unbiased estimator of $\frac{1}{\theta}$.
     \end{Exercise}
 
     \begin{Exercise}

@@ -1,11 +1,15 @@
 \ProvidesPackage{styles}
-\usepackage{amsmath, nccmath}
-\usepackage{amssymb}
-\usepackage{amsbsy}
-\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage{newpxtext}
+\let\mathaord\mathord
+\usepackage{amsmath}
+\usepackage{newpxmath}
+\usepackage{microtype}
+
+\let\openbox\relax
+% \usepackage{mathrsfs}
 \usepackage{accents}
 \usepackage{derivative}
-\usepackage{bbm}
 \usepackage{graphicx}
 \usepackage{subcaption}
 \usepackage[export]{adjustbox}
@@ -27,7 +31,7 @@
 \usepackage{algorithmic}
 \usepackage{array}
 \usepackage[most]{tcolorbox}
-\usepackage{cmupint}
+% \usepackage{cmupint} % Leave the New PX integrals and side limits in place.
 \usepackage{pifont}
 \usepackage[colorlinks,linkcolor=blue]{hyperref}
 \usepackage[nameinlink]{cleveref}
@@ -288,8 +292,6 @@ numbered=no
 %\titleformat{\chapter}
 %  {\normalfont\LARGE\bfseries}{\thechapter}{1em}{}
 %\titlespacing*{\chapter}{0pt}{3.5ex plus 1ex minus .2ex}{2.3ex plus .2ex}
-
-\usepackage{tgpagella}
 
 %\usepackage[scale=.94]{tgheros} % Sans font is TG-Heros
 %\usepackage{inconsolata} % mono-spaced font
